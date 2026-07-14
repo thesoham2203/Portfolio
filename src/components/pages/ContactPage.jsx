@@ -18,30 +18,7 @@ export default function ContactPage() {
             I'm always open to connecting with fellow innovators, potential collaborators, and organizations looking for privacy-focused AI solutions.
           </p>
         </div>
-        {/* CTA Section */}
-        <div className="text-center card-glass p-12 bg-slate-950/40 border border-indigo-950/40">
-          <h2 className="text-2xl font-bold text-slate-100 mb-3 font-display">Ready to Start a Conversation?</h2>
-          <p className="text-sm text-indigo-100/60 mb-8 max-w-xl mx-auto font-medium leading-relaxed">
-            Whether you're looking to discuss a potential collaboration, explore innovative solutions, 
-            or simply connect with a fellow tech enthusiast, I'd love to hear from you.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <a 
-              href={`mailto:${data.email}`}
-              className="px-6 py-3.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 rounded-full font-bold text-xs text-white hover:scale-102 transition-all duration-300 shadow-sm shadow-indigo-500/10"
-            >
-              Send Email
-            </a>
-            <a 
-              href={data.contact.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="px-6 py-3.5 bg-indigo-950/40 border border-indigo-950/60 rounded-full text-indigo-200 font-bold text-xs hover:bg-indigo-900/40 hover:scale-102 transition-all"
-            >
-              Connect on LinkedIn
-            </a>
-          </div>
-        </div>
+        
         <br />
         <br />
         {/* Main Content Grid */}
@@ -142,7 +119,6 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-
       </div>
     </div>
   )
