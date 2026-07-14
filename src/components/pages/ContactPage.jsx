@@ -18,7 +18,32 @@ export default function ContactPage() {
             I'm always open to connecting with fellow innovators, potential collaborators, and organizations looking for privacy-focused AI solutions.
           </p>
         </div>
-
+        {/* CTA Section */}
+        <div className="text-center card-glass p-12 bg-slate-950/40 border border-indigo-950/40">
+          <h2 className="text-2xl font-bold text-slate-100 mb-3 font-display">Ready to Start a Conversation?</h2>
+          <p className="text-sm text-indigo-100/60 mb-8 max-w-xl mx-auto font-medium leading-relaxed">
+            Whether you're looking to discuss a potential collaboration, explore innovative solutions, 
+            or simply connect with a fellow tech enthusiast, I'd love to hear from you.
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <a 
+              href={`mailto:${data.email}`}
+              className="px-6 py-3.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 rounded-full font-bold text-xs text-white hover:scale-102 transition-all duration-300 shadow-sm shadow-indigo-500/10"
+            >
+              Send Email
+            </a>
+            <a 
+              href={data.contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="px-6 py-3.5 bg-indigo-950/40 border border-indigo-950/60 rounded-full text-indigo-200 font-bold text-xs hover:bg-indigo-900/40 hover:scale-102 transition-all"
+            >
+              Connect on LinkedIn
+            </a>
+          </div>
+        </div>
+        <br />
+        <br />
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           
@@ -88,59 +113,11 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-
-            {/* Location Card */}
-            <div className="bg-emerald-950/10 backdrop-blur-md rounded-3xl p-8 border border-emerald-500/15">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-sm shadow-emerald-500/10">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <div className="text-xs text-emerald-300/60 font-bold uppercase tracking-wider">Based in</div>
-                  <div className="text-slate-100 font-bold text-lg">{data.contact.location}</div>
-                </div>
-              </div>
-              <p className="text-xs font-semibold text-emerald-200/50 leading-relaxed">
-                Open to remote collaboration and on-site opportunities in the region. 
-                Available for travel and flexible working arrangements.
-              </p>
-            </div>
           </div>
 
           {/* CV Download & Additional Info */}
           <div className="space-y-8">
-            {/* Download CV */}
-            <div className="bg-indigo-950/15 backdrop-blur-md rounded-3xl p-8 border border-indigo-500/15">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 bg-gradient-to-br from-indigo-500 via-purple-500 to-rose-500 rounded-2xl flex items-center justify-center shrink-0 shadow-sm shadow-indigo-500/15">
-                  <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-slate-100">Download Curriculum</h3>
-                  <p className="text-xs text-indigo-200/50 font-medium">Complete professional overview</p>
-                </div>
-              </div>
-              <p className="text-xs text-indigo-200/60 leading-relaxed mb-8 font-medium">
-                Get a comprehensive overview of my experience in privacy engineering, AI development, 
-                cybersecurity, and fintech innovations. Includes detailed project descriptions, 
-                technical skills, and professional achievements.
-              </p>
-              <a 
-                href="/Soham_CV.pdf"
-                download="Soham_Penshanwar_CV.pdf"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 rounded-full font-bold text-xs text-white hover:scale-102 transition-all duration-300 shadow-sm shadow-indigo-500/10"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                Get Curriculum PDF
-              </a>
-            </div>
+            
 
             {/* Availability Status */}
             <div className="card-glass p-8">
@@ -166,30 +143,6 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* CTA Section */}
-        <div className="text-center card-glass p-12 bg-slate-950/40 border border-indigo-950/40">
-          <h2 className="text-2xl font-bold text-slate-100 mb-3 font-display">Ready to Start a Conversation?</h2>
-          <p className="text-sm text-indigo-100/60 mb-8 max-w-xl mx-auto font-medium leading-relaxed">
-            Whether you're looking to discuss a potential collaboration, explore innovative solutions, 
-            or simply connect with a fellow tech enthusiast, I'd love to hear from you.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <a 
-              href={`mailto:${data.email}`}
-              className="px-6 py-3.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 rounded-full font-bold text-xs text-white hover:scale-102 transition-all duration-300 shadow-sm shadow-indigo-500/10"
-            >
-              Send Email
-            </a>
-            <a 
-              href={data.contact.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="px-6 py-3.5 bg-indigo-950/40 border border-indigo-950/60 rounded-full text-indigo-200 font-bold text-xs hover:bg-indigo-900/40 hover:scale-102 transition-all"
-            >
-              Connect on LinkedIn
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   )
