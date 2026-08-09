@@ -122,15 +122,33 @@
   ],
   "experience": [
     {
+      "role": "Technology & Operations Lead",
+      "company": "AARESS Enterprises",
+      "period": "Jun 2026 - Present",
+      "highlights": [
+        "Built a complete billing and inventory management system to digitize core store operations.",
+        "Designed an Agentic AI lead-generation pipeline leveraging clientele data to automate outreach and follow-up.",
+        " Executed a data-driven local SEO strategy and Google Business Profile optimization program, analyzing map discovery and search-intent metrics."
+      ],
+      "skills": [
+        "Software Development",
+        "Agentic Automation",
+        "Lead Generation",
+        "Search Engine Optimization (SEO)"
+      ]
+    },
+    {
       "role": "Intern",
       "company": "INSNAPSYS Technologies Pvt. Ltd.",
-      "period": "Jan 2026 - Present",
+      "period": "Jan 2026 - May 2026",
       "highlights": [
         "Built a fully functional REST API project from scratch using Laravel routing, controllers, and middleware",
         "Developed a hands-on CRUD application leveraging Eloquent ORM to manage real database relationships",
         "Implemented a working user authentication system using Laravel Breeze to understand security fundamentals"
       ],
       "skills": [
+        "Agentic Automation",
+        "AI and RAG pipelines optimization",
         "Laravel",
         "Livewire",
         "PhP",
@@ -138,7 +156,7 @@
       ]
     },
     {
-      "role": "Backend Developer",
+      "role": "Intern",
       "company": "Prime Academy",
       "period": "Mar 2025 - Aug 2025",
       "highlights": [
