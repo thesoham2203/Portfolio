@@ -3,38 +3,119 @@
 @tailwind utilities;
 
 :root {
-  --accent-indigo: #6366f1;
-  --accent-rose: #ec4899;
-  --accent-emerald: #10b981;
-  --twilight-bg: #080a16;
+  --bg-canvas: #f8fafc;
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-surface-solid: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-hairline: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --dot-color: rgba(15, 23, 42, 0.07);
+}
+
+html.dark {
+  --bg-canvas: #080a16;
+  --bg-surface: rgba(15, 20, 40, 0.74);
+  --bg-surface-solid: #0f1426;
+  --bg-subtle: rgba(24, 31, 58, 0.65);
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --dot-color: rgba(148, 163, 184, 0.11);
 }
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   overflow-x: hidden;
-  background-color: var(--twilight-bg);
-  color: #e1e1f3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Performance optimizations & transitions */
-* {
-  box-sizing: border-box;
-  transition-property: color, background-color, border-color, transform, box-shadow, opacity;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 350ms;
+.surface-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-hairline);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-img,
-video {
-  max-width: 100%;
-  height: auto;
+.surface-card-solid {
+  background-color: var(--bg-surface-solid);
+  border-color: var(--border-hairline);
 }
 
-/* Reduce motion for accessibility */
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-hairline);
+}
+
+.hairline {
+  border-color: var(--border-hairline);
+}
+
+.hairline-strong {
+  border-color: var(--border-strong);
+}
+
+.ink-primary {
+  color: var(--text-primary);
+}
+
+.ink-secondary {
+  color: var(--text-secondary);
+}
+
+.ink-muted {
+  color: var(--text-muted);
+}
+
+.blueprint-dots {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.twilight-glow {
+  background:
+    radial-gradient(600px circle at 12% 0%, rgba(99, 102, 241, 0.13), transparent 60%),
+    radial-gradient(520px circle at 88% 4%, rgba(16, 185, 129, 0.09), transparent 55%);
+}
+
+html:not(.dark) .twilight-glow {
+  background:
+    radial-gradient(600px circle at 12% 0%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(520px circle at 88% 4%, rgba(16, 185, 129, 0.07), transparent 55%);
+}
+
+@keyframes packet-travel {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%);
+    opacity: 0;
+  }
+}
+
+.animate-packet {
+  animation: packet-travel 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -42,186 +123,24 @@ video {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-/* 
- * The Ambient Luminary Glass Cards 
- * Designed to feel warm, premium, and soft with gradient glows
- */
-.card-glass {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-  border: 1px solid rgba(99, 102, 241, 0.12);
-  position: relative;
-  border-radius: 24px;
-  will-change: transform;
-}
-
-.card-glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), transparent, rgba(236, 72, 153, 0.25));
-  border-radius: inherit;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: xor;
-  -webkit-mask-composite: xor;
-  pointer-events: none;
-}
-
-/* Soft panel glass without hover scales */
-.panel-glass {
-  background: rgba(11, 13, 26, 0.5);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-}
-
-/* Ambient Drifting background animation */
-@keyframes float-aurora {
-  0%, 100% {
-    transform: translate(0, 0) scale(1) rotate(0deg);
-  }
-  33% {
-    transform: translate(4%, -3%) scale(1.1) rotate(3deg);
-  }
-  66% {
-    transform: translate(-3%, 4%) scale(0.9) rotate(-3deg);
-  }
-}
-
-.bg-animate {
-  transform: translateZ(0);
-  will-change: transform;
-  animation: float-aurora 25s ease-in-out infinite;
-}
-
-/* Glow effects */
-.glow-warm-indigo {
-  box-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.35);
-}
-
-.glow-warm-rose {
-  box-shadow: 0 10px 40px -10px rgba(236, 72, 153, 0.35);
-}
-
-/* Code typing animation, adjusted to look human and polite */
-@keyframes typing {
-  0% { width: 0; }
-  50% { width: 100%; }
-  100% { width: 0; }
-}
-
-@keyframes blink {
-  0%, 50% { border-color: rgba(99, 102, 241, 0.8); }
-  51%, 100% { border-color: transparent; }
-}
-
-.code-typing {
-  white-space: nowrap;
-  overflow: hidden;
-  display: inline-block;
-  border-right: 2px solid rgba(99, 102, 241, 0.8);
-  animation:
-    typing 5s steps(30, end) infinite,
-    blink 1s step-end infinite;
-  font-family: 'JetBrains Mono', monospace;
-}
-
-/* Soft Pulse animation for peaceful status indicators */
-@keyframes pulse-soft-glow {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
-    opacity: 0.9;
-  }
-  50% {
-    transform: scale(1.15);
-    box-shadow: 0 0 24px rgba(16, 185, 129, 0.7);
-    opacity: 1;
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-soft-glow 3s ease-in-out infinite;
-}
-
-/* Peaceful Aurora Bloom for Loader */
-@keyframes aurora-bloom {
-  0%, 100% {
-    transform: scale(1);
-    filter: blur(60px);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(1.2);
-    filter: blur(80px);
-    opacity: 0.85;
-  }
-}
-
-.animate-aurora-bloom {
-  animation: aurora-bloom 5s ease-in-out infinite;
-}
-
-/* Gradient text animation - beautiful rose to indigo twilight shift */
-@keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.text-gradient-animated {
-  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899, #6366f1);
-  background-size: 300% 300%;
-  animation: gradient-shift 8s ease infinite;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .card-glass {
-    border-radius: 20px;
-    backdrop-filter: blur(16px);
-  }
-}
-
-/* Custom Premium Scrollbar with Ambient Indigo to Rose gradient */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(8, 10, 22, 0.8);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #6366f1, #ec4899);
-  border-radius: 10px;
-  border: 2px solid rgba(8, 10, 22, 0.8);
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #818cf8, #f472b6);
-}
-
-/* Modal scrollbar */
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: #6366f1 rgba(8, 10, 22, 0.8);
-}
-
-/* Dark mode image adjustment for viewing comfort */
-.theme-image-adjust {
-  filter: brightness(0.9) contrast(1.05);
+  background: rgba(148, 163, 184, 0.5);
 }

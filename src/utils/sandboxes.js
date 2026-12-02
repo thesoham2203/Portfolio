@@ -1,0 +1,202 @@
+// Client-side simulations grounded in the engineering logic of Soham's repositories.
+
+export const SAMPLE_REDACT_TEXT = `Customer: Aarav Kulkarni | Email: aarav.kulkarni@fintech-example.in
+Phone: +91 98234 55109 | PAN: ABCDE1234F | Aadhaar: 4821 9034 1122
+Session IP: 192.168.14.88 | Token: sk_live_99a8f12c4e77b019`
+
+export async function sha256Hex(text) {
+  try {
+    if (typeof crypto !== 'undefined' && crypto.subtle) {
+      const data = new TextEncoder().encode(text)
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data)
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('')
+    }
+  } catch {
+    // Fallback if SubtleCrypto is unavailable in an insecure context
+  }
+  let h = 2166136261
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return (h >>> 0).toString(16).padStart(8, '0').repeat(8)
+}
+
+const PII_PATTERNS = [
+  { type: 'EMAIL', tier: 25, regex: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g, synth: 'user.redacted@example.invalid' },
+  { type: 'PHONE', tier: 25, regex: /(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/g, synth: '+91 XXXXX-XXX00' },
+  { type: 'PAN_ID', tier: 50, regex: /\b[A-Z]{5}\d{4}[A-Z]\b/g, synth: 'XXXXX0000X' },
+  { type: 'AADHAAR', tier: 50, regex: /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, synth: 'XXXX-XXXX-0000' },
+  { type: 'API_KEY', tier: 75, regex: /\bsk_(?:live|test)_[A-Za-z0-9]{8,}\b/g, synth: 'sk_redacted_token' },
+  { type: 'IPv4', tier: 75, regex: /\b(?:\d{1,3}\.){3}\d{1,3}\b/g, synth: '10.0.0.x' },
+  { type: 'PERSON_LABEL', tier: 100, regex: /(Customer:\s*)([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)/g, synth: 'Person_A' }
+]
+
+export function runRedactSimulation(inputText, level = 75, mode = 'blackout') {
+  const detections = []
+  let output = inputText
+
+  PII_PATTERNS.forEach((rule) => {
+    if (level < rule.tier) return
+    if (rule.type === 'PERSON_LABEL') {
+      output = output.replace(rule.regex, (_, prefix, name) => {
+        detections.push({ type: rule.type, value: name })
+        const replacement =
+          mode === 'synthetic' ? rule.synth : mode === 'mask' ? `${name[0]}***` : '█'.repeat(Math.min(name.length, 14))
+        return `${prefix}${replacement}`
+      })
+      return
+    }
+    output = output.replace(rule.regex, (match) => {
+      detections.push({ type: rule.type, value: match })
+      if (mode === 'synthetic') return rule.synth
+      if (mode === 'mask') return `${match.slice(0, 2)}${'*'.repeat(Math.max(3, match.length - 4))}${match.slice(-2)}`
+      return '█'.repeat(Math.min(match.length, 16))
+    })
+  })
+
+  return {
+    output,
+    detections,
+    persistedBytes: 0
+  }
+}
+
+export const INCIDENT_SCENARIOS = {
+  payment_timeout: {
+    label: 'payment_api_timeout.log',
+    raw: `1 2026-11-18T10:01:02Z INFO  [gateway] Health check OK
+2 2026-11-18T10:02:14Z ERROR [payment-api] Upstream bank gateway timeout after 5000ms (txn=TXN9921)
+3 2026-11-18T10:02:48Z ERROR [payment-api] Upstream bank gateway timeout after 5000ms (txn=TXN9924)
+4 2026-11-18T10:03:19Z ERROR [checkout-svc] Cascading circuit breaker OPEN waiting on payment-api
+5 2026-11-18T10:04:05Z FATAL [ledger-worker] Retry budget exhausted for settlement batch #812
+6 2026-11-18T10:04:55Z ERROR [payment-api] Socket read timeout on UPI acquirer pool`
+  },
+  auth_failure: {
+    label: 'auth_service_failure.log',
+    raw: `1 2026-11-18T14:10:00Z INFO  [auth-svc] JWKS key rotation started
+2 2026-11-18T14:11:12Z ERROR [auth-svc] RS256 signature verification failed: kid=v4 missing
+3 2026-11-18T14:12:30Z ERROR [auth-svc] JWT token validation rejected (401 burst: 42 req/min)
+4 2026-11-18T14:13:45Z ERROR [auth-svc] OAuth2 refresh failed against identity store`
+  },
+  healthy: {
+    label: 'healthy_system.log',
+    raw: `1 2026-11-18T08:00:00Z INFO  [api-gateway] Worker pool ready (8 threads)
+2 2026-11-18T08:01:00Z INFO  [postgres] Connection pool latency 2.4ms
+3 2026-11-18T08:02:00Z INFO  [consent-svc] 142 consents verified, 0 anomalies`
+  }
+}
+
+export function analyzeIncidentLogs(rawLogs) {
+  const lines = rawLogs
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+
+  const parsed = lines.map((line, idx) => {
+    const numMatch = line.match(/^(\d+)\s+/)
+    const lineNo = numMatch ? Number(numMatch[1]) : idx + 1
+    const levelMatch = line.match(/\b(FATAL|CRITICAL|ERROR|WARN|INFO)\b/)
+    const level = levelMatch ? levelMatch[1] : 'INFO'
+    const svcMatch = line.match(/\[([a-z0-9-_]+)\]/i)
+    const service = svcMatch ? svcMatch[1] : 'unknown'
+    const tsMatch = line.match(/\d{4}-\d{2}-\d{2}T(\d{2}:\d{2}:\d{2})Z/)
+    return { lineNo, level, service, ts: tsMatch ? tsMatch[1] : null, raw: line }
+  })
+
+  const errorLines = parsed.filter((p) => ['FATAL', 'CRITICAL', 'ERROR'].includes(p.level))
+  const warnLines = parsed.filter((p) => p.level === 'WARN')
+  const servicesAffected = new Set(errorLines.map((e) => e.service))
+
+  if (errorLines.length === 0 && warnLines.length === 0) {
+    return {
+      score: 0,
+      severity: 'None',
+      overrideApplied: null,
+      servicesAffected: [],
+      errorCount: 0,
+      durationMins: 0,
+      breakdown: { ratePts: 0, levelPts: 0, blastPts: 0, durPts: 0 },
+      verifiedFindings: [
+        {
+          claim: 'No ERROR/FATAL events detected across inspected stream; healthy system score = 0.',
+          citedLine: parsed[0]?.lineNo ?? 1,
+          verified: true
+        }
+      ]
+    }
+  }
+
+  let durationMins = 0
+  if (errorLines.length >= 2 && errorLines[0].ts && errorLines[errorLines.length - 1].ts) {
+    const toSec = (t) => {
+      const [h, m, s] = t.split(':').map(Number)
+      return h * 3600 + m * 60 + s
+    }
+    durationMins = Math.max(1, (toSec(errorLines[errorLines.length - 1].ts) - toSec(errorLines[0].ts)) / 60)
+  } else if (errorLines.length === 1) {
+    durationMins = 0.5
+  }
+
+  const errPerMin = durationMins > 0 ? errorLines.length / durationMins : errorLines.length
+  const ratePts = errorLines.length === 0 ? 0 : errPerMin <= 1 ? 8 : errPerMin <= 5 ? 15 : errPerMin <= 15 ? 25 : 35
+  const hasFatal = parsed.some((p) => p.level === 'FATAL' || p.level === 'CRITICAL')
+  const levelPts = hasFatal ? 25 : errorLines.length > 0 ? 15 : 5
+  const blastPts = servicesAffected.size >= 3 ? 25 : servicesAffected.size === 2 ? 15 : servicesAffected.size === 1 ? 8 : 0
+  const durPts = errorLines.length === 0 ? 0 : durationMins > 30 ? 15 : durationMins >= 10 ? 10 : durationMins >= 2 ? 6 : 3
+
+  let score = ratePts + levelPts + blastPts + durPts
+  const hasPayment = errorLines.some((e) => /payment|checkout|txn|upi|settlement/i.test(e.raw))
+  const hasAuth = errorLines.some((e) => /auth|jwt|oauth|401|rs256/i.test(e.raw))
+
+  let overrideApplied = null
+  if (hasPayment && servicesAffected.size >= 2) {
+    overrideApplied = 'Payment path + cascading >=2 services -> Critical floor'
+    score = Math.max(score, 78)
+  } else if ((hasPayment || hasAuth) && durationMins > 2) {
+    overrideApplied = `${hasPayment ? 'Payment' : 'Auth'} errors sustained >2 min -> High floor`
+    score = Math.max(score, 58)
+  }
+
+  const severity = score === 0 ? 'None' : score < 25 ? 'Low' : score < 50 ? 'Medium' : score < 75 ? 'High' : 'Critical'
+
+  const verifiedFindings = errorLines.slice(0, 3).map((e) => ({
+    claim: `[${e.service}] ${e.raw.replace(/^.*\]\s*/, '')}`,
+    citedLine: e.lineNo,
+    verified: parsed.some((p) => p.lineNo === e.lineNo && p.raw.includes(e.service))
+  }))
+
+  return {
+    score,
+    severity,
+    overrideApplied,
+    servicesAffected: Array.from(servicesAffected),
+    errorCount: errorLines.length,
+    durationMins: Number(durationMins.toFixed(1)),
+    breakdown: { ratePts, levelPts, blastPts, durPts },
+    verifiedFindings
+  }
+}
+
+export function buildPolicyVaultPayload(scopes) {
+  const catalog = {
+    KYC_PROFILE: { name: 'A. Kulkarni', city: 'Nashik', kyc_tier: 'VERIFIED_AA' },
+    MASK_PAN: { pan_ff3_1: 'X9K2P8814Q', format_preserved: true },
+    TXN_SUMMARY: { monthly_inflow_band: 'BAND_B', avg_balance_tokenized: 'tok_bal_74a1' },
+    ACCOUNT_BALANCE: { balance_fpe: '₹91,420 -> tok_91a4', zero_persistence: true }
+  }
+  const approved = {}
+  scopes.forEach((s) => {
+    if (catalog[s]) approved[s] = catalog[s]
+  })
+  return {
+    consent_id: 'c_49957_aa',
+    compliance: ['RBI-AA', 'DPDP-2023'],
+    cipher: 'PBKDF2-Fernet-AES256 + FF3-1',
+    ttl_seconds: 900,
+    stored_plaintext_bytes: 0,
+    fields: approved
+  }
+}
