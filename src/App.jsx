@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
 import CommandPalette from './components/CommandPalette'
 import ContactFooter from './components/ContactFooter'
@@ -286,6 +287,7 @@ export default function App() {
         <Route path="/contact" element={<PortfolioPage initialSection="contact" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Analytics />
     </BrowserRouter>
   )
 }
