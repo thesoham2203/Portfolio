@@ -7,7 +7,6 @@ const TRACE_PRESETS = [
     tabLabel: 'PolicyVault',
     endpoint: 'POST /vault/create',
     status: '200 OK · 38ms',
-    accent: 'emerald',
     nodes: [
       { title: 'Consent Auth', sub: 'OTP + RS256' },
       { title: 'FF3-1 + Fernet', sub: 'Tokenize Field' },
@@ -25,7 +24,6 @@ const TRACE_PRESETS = [
     tabLabel: 'Incident AI',
     endpoint: 'POST /analyze/incident',
     status: 'CRITICAL · 82/100',
-    accent: 'indigo',
     nodes: [
       { title: 'Numbered Logs', sub: 'Parser + Rate' },
       { title: 'Safety Floor', sub: 'Payment >2m' },
@@ -40,10 +38,9 @@ const TRACE_PRESETS = [
   },
   {
     id: 'redact',
-    tabLabel: 'REDACT MV3',
+    tabLabel: 'REDACT',
     endpoint: 'POST /redact',
     status: '200 OK · 0B Disk',
-    accent: 'emerald',
     nodes: [
       { title: 'MV3 / Tauri', sub: '75% Policy' },
       { title: 'spaCy + OpenCV', sub: 'PII + dlib' },
@@ -76,14 +73,16 @@ export default function HeroTraceWidget({ onJumpToSystem }) {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="rounded-2xl border hairline-strong surface-card shadow-2xl overflow-hidden"
+      className="rounded-2xl border hairline-strong surface-card codex-frame overflow-hidden"
     >
-      {/* Top Bar */}
+      {/* Top Bar with Rotating Log Pose */}
       <div className="px-4 py-3 border-b hairline surface-subtle flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 shrink-0">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-          <span className="text-[11px] font-mono font-semibold ink-primary whitespace-nowrap">
-            LIVE TRACE
+          <span className="animate-compass inline-flex text-amber-400">
+            <Icon name="compass" className="w-3.5 h-3.5" />
+          </span>
+          <span className="text-[11px] font-mono font-semibold ink-gold whitespace-nowrap">
+            LOG POSE TRACE
           </span>
         </div>
 
@@ -100,11 +99,11 @@ export default function HeroTraceWidget({ onJumpToSystem }) {
                 }}
                 className={`px-2 py-1 rounded-md text-[11px] font-mono whitespace-nowrap transition-colors ${
                   active
-                    ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/35 font-semibold'
+                    ? 'bg-amber-500/15 ink-gold border border-amber-500/40 font-semibold'
                     : 'ink-muted hover:ink-primary'
                 }`}
               >
-                {item.id === 'redact' ? 'REDACT' : item.tabLabel}
+                {item.tabLabel}
               </button>
             )
           })}
@@ -115,7 +114,7 @@ export default function HeroTraceWidget({ onJumpToSystem }) {
       <div className="p-4 sm:p-5 space-y-4 blueprint-dots">
         <div className="flex items-center justify-between text-[11px] font-mono">
           <span className="ink-primary font-semibold">{preset.endpoint}</span>
-          <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+          <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
             {preset.status}
           </span>
         </div>
@@ -123,19 +122,17 @@ export default function HeroTraceWidget({ onJumpToSystem }) {
         <div className="grid grid-cols-3 gap-2 items-center relative">
           {preset.nodes.map((node, i) => (
             <div key={node.title} className="relative">
-              <div className="rounded-lg border hairline surface-card-solid p-2.5 text-center space-y-0.5">
-                <div className="text-[11px] font-semibold ink-primary truncate">
-                  {node.title}
-                </div>
+              <div className="rounded-lg border hairline surface-card-solid rune-bevel p-2.5 text-center space-y-0.5">
+                <div className="text-[11px] font-semibold ink-primary truncate">{node.title}</div>
                 <div className="text-[10px] font-mono ink-muted truncate">{node.sub}</div>
               </div>
 
               {i < preset.nodes.length - 1 && (
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 w-3 h-[2px] bg-indigo-500/30 overflow-hidden z-10"
+                  className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 w-3 h-[2px] bg-amber-500/30 overflow-hidden z-10"
                 >
-                  <div className="w-1.5 h-full bg-emerald-400 animate-packet" />
+                  <div className="w-1.5 h-full bg-amber-400 animate-packet" />
                 </div>
               )}
             </div>
@@ -148,16 +145,14 @@ export default function HeroTraceWidget({ onJumpToSystem }) {
         </pre>
 
         <div className="flex items-center justify-between gap-2 pt-0.5">
-          <span className="text-[11px] font-mono ink-muted">
-            Interactive sandbox available
-          </span>
+          <span className="text-[11px] font-mono ink-muted">Playable mission ready</span>
           <button
             type="button"
             onClick={() => onJumpToSystem(preset.id, 'demo')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition-colors shadow-sm shadow-indigo-500/25"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-hud font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 hover:from-amber-400 hover:to-amber-500 transition-all shadow-sm"
           >
             <Icon name="play" className="w-3 h-3" />
-            <span>Open in Workbench</span>
+            <span>Play Mission</span>
           </button>
         </div>
       </div>

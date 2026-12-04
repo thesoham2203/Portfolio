@@ -5,27 +5,39 @@ import { Icon } from './Icons'
 export default function CommandPalette({
   open,
   theme,
+  sfxEnabled,
   onClose,
   onInspectSystem,
-  onToggleTheme
+  onToggleTheme,
+  onToggleSfx,
+  onOpenWheel
 }) {
   const [query, setQuery] = useState('')
   const [activeIdx, setActiveIdx] = useState(0)
   const inputRef = useRef(null)
 
   const commands = useMemo(() => {
-    const items = [
+    return [
       ...SYSTEMS.map((sys) => ({
         id: `sys-${sys.id}`,
-        group: 'Systems',
+        group: 'Systems Codex',
         label: sys.name,
-        hint: sys.hasLiveDemo ? `${sys.domain} ` : sys.domain,
+        hint: sys.hasLiveDemo ? `${sys.domain} · Playable Mission` : sys.domain,
         run: () => onInspectSystem(sys.id, sys.hasLiveDemo ? 'demo' : 'architecture')
       })),
       {
+        id: 'nav-world',
+        group: 'Sectors & Sections',
+        label: 'Playable Tactical Map',
+        hint: '#world',
+        run: () => {
+          window.location.hash = '#world'
+        }
+      },
+      {
         id: 'nav-work',
-        group: 'Jump to Section',
-        label: 'Interactive Engineering Workbench',
+        group: 'Sectors & Sections',
+        label: 'System Codex & Missions',
         hint: '#work',
         run: () => {
           window.location.hash = '#work'
@@ -33,8 +45,8 @@ export default function CommandPalette({
       },
       {
         id: 'nav-exp',
-        group: 'Jump to Section',
-        label: 'Experience & Education',
+        group: 'Sectors & Sections',
+        label: 'Voyage Saga & Education',
         hint: '#experience',
         run: () => {
           window.location.hash = '#experience'
@@ -42,12 +54,26 @@ export default function CommandPalette({
       },
       {
         id: 'nav-cred',
-        group: 'Jump to Section',
-        label: 'Awards, Copyright & Stack',
+        group: 'Sectors & Sections',
+        label: 'Trophies, Loadout & GitHub Stats',
         hint: '#credentials',
         run: () => {
           window.location.hash = '#credentials'
         }
+      },
+      {
+        id: 'act-wheel',
+        group: 'Quick Actions',
+        label: 'Open GTA System Wheel',
+        hint: 'Press Q',
+        run: onOpenWheel
+      },
+      {
+        id: 'act-sfx',
+        group: 'Quick Actions',
+        label: `${sfxEnabled ? 'Mute' : 'Enable'} Tactical HUD Audio`,
+        hint: 'Web Audio SFX',
+        run: onToggleSfx
       },
       {
         id: 'act-resume',
@@ -64,13 +90,12 @@ export default function CommandPalette({
       {
         id: 'act-theme',
         group: 'Quick Actions',
-        label: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Theme`,
-        hint: 'Appearance',
+        label: `Switch to ${theme === 'dark' ? 'Grand Line Light' : 'Obsidian Dark'} Mode`,
+        hint: 'Theme',
         run: onToggleTheme
       }
     ]
-    return items
-  }, [onInspectSystem, onToggleTheme, theme])
+  }, [onInspectSystem, onOpenWheel, onToggleSfx, onToggleTheme, sfxEnabled, theme])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -117,18 +142,18 @@ export default function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-zinc-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/70 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Quick command palette"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border hairline-strong surface-card shadow-2xl overflow-hidden"
+        className="w-full max-w-lg rounded-2xl border hairline-strong surface-card codex-frame overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 px-4 py-3 border-b hairline">
-          <Icon name="search" className="w-4 h-4 ink-muted shrink-0" />
+          <Icon name="search" className="w-4 h-4 ink-gold shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -137,7 +162,7 @@ export default function CommandPalette({
               setQuery(e.target.value)
               setActiveIdx(0)
             }}
-            placeholder="Jump to project, or resume..."
+            placeholder="Jump to mission, system, map, or resume..."
             className="flex-1 bg-transparent text-sm ink-primary placeholder:ink-muted focus:outline-none"
           />
           <button
@@ -162,15 +187,15 @@ export default function CommandPalette({
                   item.run()
                   onClose()
                 }}
-                className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between gap-3 transition-colors ${
-                  idx === activeIdx ? 'surface-subtle ink-primary' : 'ink-secondary'
+                className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition-colors ${
+                  idx === activeIdx ? 'bg-[var(--gold-soft)] ink-primary' : 'ink-secondary hover:ink-primary'
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="text-xs font-medium truncate">{item.label}</div>
-                  <div className="text-[10px] font-mono ink-muted">{item.group}</div>
+                  <div className="text-[10px] font-mono uppercase ink-gold">{item.group}</div>
+                  <div className="text-sm font-medium truncate">{item.label}</div>
                 </div>
-                <span className="text-[11px] font-mono ink-muted shrink-0">{item.hint}</span>
+                <span className="text-xs font-mono ink-muted shrink-0">{item.hint}</span>
               </button>
             ))
           )}

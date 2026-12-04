@@ -1,11 +1,11 @@
 {
-  "name": "Soham Penshanwar - AI Engineer & Privacy Specialist",
-  "short_name": "Soham Penshanwar",
-  "description": "AI Engineer & Privacy Specialist building secure, production-ready systems",
+  "name": "Soham Penshanwar — The Sovereign Codex",
+  "short_name": "Soham Codex",
+  "description": "Interactive tactical developer portfolio showcasing privacy-first AI systems, fintech compliance gateways, and full-stack software engineering.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#22d3ee",
+  "background_color": "#07080d",
+  "theme_color": "#d6a34f",
   "orientation": "portrait-primary",
   "icons": [
     {

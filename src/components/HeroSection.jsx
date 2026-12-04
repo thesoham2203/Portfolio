@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import { PROFILE, PROOF_HIGHLIGHTS } from '../data/portfolioData'
+import { formatBounty } from '../utils/gameState'
 import HeroTraceWidget from './HeroTraceWidget'
 import { Icon } from './Icons'
 
-export default function HeroSection({ onSelectSystem }) {
+export default function HeroSection({ progression, onSelectSystem }) {
   const [copied, setCopied] = useState(false)
 
   const handleCopyEmail = async () => {
@@ -17,27 +18,42 @@ export default function HeroSection({ onSelectSystem }) {
   }
 
   return (
-    <section id="top" className="pt-10 sm:pt-14 pb-12 border-b hairline">
+    <section id="top" className="pt-9 sm:pt-12 pb-10 border-b hairline">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        {/* Left: Crisp Recruiter Overview */}
-        <div className="lg:col-span-7 space-y-6">
+        {/* Left: Instant Recruiter Dossier + Clearance Status */}
+        <div className="lg:col-span-7 space-y-5">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              {PROFILE.availability}
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border hairline surface-card ink-gold">
+              <span>{progression.rankTitle}</span>
+              <span>·</span>
+              <span>฿ {formatBounty(progression.totalBounty)}</span>
+            </span>
+          </div>
+
           <div className="flex items-center gap-4">
-            <img
-              src={PROFILE.photo}
-              alt={PROFILE.name}
-              className="w-16 h-16 rounded-2xl object-cover border hairline-strong shadow-lg shrink-0"
-            />
-            <div className="space-y-1.5 min-w-0">
-              <div className="inline-flex items-start gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
-                <span>{PROFILE.availability}</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-display font-extrabold tracking-tight leading-none bg-gradient-to-r from-slate-900 via-indigo-700 to-emerald-700 dark:from-white dark:via-indigo-200 dark:to-emerald-300 bg-clip-text text-transparent">
+            <div className="relative shrink-0">
+              <img
+                src={PROFILE.photo}
+                alt={PROFILE.name}
+                className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl object-cover border-2 border-amber-500/45 shadow-lg"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 -right-1.5 px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-mono text-[9px] font-bold shadow"
+              >
+                {progression.stars}★
+              </span>
+            </div>
+
+            <div className="space-y-1 min-w-0">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.55rem] font-display font-extrabold tracking-tight leading-none ink-primary">
                 {PROFILE.name}
               </h1>
-              <p className="text-xs sm:text-sm font-medium ink-secondary">
-                {PROFILE.headline}
-              </p>
+              <p className="text-xs sm:text-sm font-medium ink-secondary">{PROFILE.headline}</p>
             </div>
           </div>
 
@@ -49,10 +65,18 @@ export default function HeroSection({ onSelectSystem }) {
             <a
               href={PROFILE.cvUrl}
               download="Soham_Penshanwar_CV.pdf"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-indigo-600 to-emerald-600 text-white hover:opacity-95 transition-opacity shadow-md shadow-indigo-500/20"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-hud font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 hover:from-amber-400 hover:to-amber-500 transition-all shadow-md"
             >
               <Icon name="download" className="w-4 h-4" />
               <span>Download Resume</span>
+            </a>
+
+            <a
+              href="#world"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border hairline-strong surface-card text-sm font-medium ink-gold hover:bg-[var(--gold-soft)] transition-colors"
+            >
+              <Icon name="compass" className="w-4 h-4" />
+              <span>Playable Map</span>
             </a>
 
             <button
@@ -85,7 +109,7 @@ export default function HeroSection({ onSelectSystem }) {
             </a>
           </div>
 
-          {/* 2x2 Verified Proof Anchors */}
+          {/* 2x2 Bounty / Proof Seals */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {PROOF_HIGHLIGHTS.map((item) => {
               const clickable = Boolean(item.systemId)
@@ -97,12 +121,14 @@ export default function HeroSection({ onSelectSystem }) {
                   onClick={
                     clickable ? () => onSelectSystem(item.systemId, 'architecture', true) : undefined
                   }
-                  className={`text-left rounded-xl border hairline surface-card p-3.5 transition-all ${
+                  className={`text-left rounded-xl border hairline surface-card rune-bevel p-3.5 transition-all ${
                     clickable ? 'hover:hairline-strong hover:-translate-y-0.5 cursor-pointer group' : ''
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold ink-primary">{item.label}</span>
+                    <span className="text-xs font-hud font-bold uppercase tracking-wider ink-gold">
+                      {item.label}
+                    </span>
                     {clickable && (
                       <Icon
                         name="arrowRight"
@@ -110,18 +136,16 @@ export default function HeroSection({ onSelectSystem }) {
                       />
                     )}
                   </div>
-                  <p className="text-xs ink-muted mt-1 leading-snug">{item.detail}</p>
+                  <p className="text-xs ink-secondary mt-1 leading-snug">{item.detail}</p>
                 </Tag>
               )
             })}
           </div>
         </div>
 
-        {/* Right: Live Interactive Hero Trace Widget */}
+        {/* Right: Log Pose × Tactical Radar Live Trace */}
         <div className="lg:col-span-5">
-          <HeroTraceWidget
-            onJumpToSystem={(id, tab) => onSelectSystem(id, tab, true)}
-          />
+          <HeroTraceWidget onJumpToSystem={(id, tab) => onSelectSystem(id, tab, true)} />
         </div>
       </div>
     </section>

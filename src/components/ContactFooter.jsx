@@ -16,25 +16,25 @@ export default function ContactFooter() {
   }
 
   return (
-    <footer id="contact" className="py-14 scroll-mt-16">
-      <div className="rounded-2xl border hairline-strong surface-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+    <footer id="contact" className="py-12 scroll-mt-16">
+      <div className="rounded-2xl border hairline-strong surface-card codex-frame p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
         <div className="space-y-2 max-w-xl relative z-10">
           <div className="inline-flex items-start gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
-            <span>Available for Full-Time Roles · Consulting · Collaborations</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0 animate-pulse" />
+            <span>Safehouse Comms Open · Full-Time Roles · Consulting · Collaborations</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-display font-bold tracking-tight ink-primary">
-            Let’s build something reliable.
+            Ready to deploy something reliable.
           </h2>
           <p className="text-sm ink-secondary leading-relaxed">
-            Based in {PROFILE.location}. Reach out directly by email or download my full PDF resume.
+            Operating out of {PROFILE.location}. Reach out directly by email or download my full PDF resume.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0 relative z-10">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-indigo-600 to-emerald-600 text-white hover:opacity-95 transition-opacity shadow-md shadow-indigo-500/20"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-hud font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 hover:from-amber-400 hover:to-amber-500 transition-all shadow-md"
           >
             <Icon name="mail" className="w-4 h-4" />
             <span>Email Me</span>

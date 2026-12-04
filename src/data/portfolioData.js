@@ -54,7 +54,7 @@ export const SYSTEMS = [
     featured: true,
     period: 'Jun – Oct 2025',
     proofBadge: 'Copyright SW-49957/2025-CO · SURAKSHA Top 1%',
-    hasLiveDemo: false,
+    hasLiveDemo: true,
     sandboxId: 'policyvault',
     githubUrl: 'https://github.com/thesoham2203/PolicyVault-Nexus',
     summary:
@@ -127,7 +127,7 @@ export const SYSTEMS = [
     featured: true,
     period: 'Nov 2026',
     proofBadge: 'Deterministic Floors + Citation Verifier',
-    hasLiveDemo: false,
+    hasLiveDemo: true,
     sandboxId: 'incident',
     githubUrl: 'https://github.com/thesoham2203/Pine-Labs-AI-Incident-analyzer',
     demoUrl: 'https://youtu.be/Do0RXfE05CQ',
@@ -203,7 +203,7 @@ export const SYSTEMS = [
     featured: true,
     period: 'Aug – Oct 2024',
     proofBadge: 'SIH 2024 Finalist (NTRO) · 2★ Repo',
-    hasLiveDemo: false,
+    hasLiveDemo: true,
     sandboxId: 'redact',
     githubUrl: 'https://github.com/thesoham2203/REDACT-Extension',
     secondaryUrl: 'https://github.com/thesoham2203/RE-DACT',
@@ -834,6 +834,7 @@ export const SYSTEMS = [
 
 export const EXPERIENCE = [
   {
+    arc: 'ARC IV · COMMAND & SCALE',
     role: 'Technology & Operations Lead',
     company: 'AARESS Enterprises',
     mode: 'Hybrid · Nashik',
@@ -847,6 +848,7 @@ export const EXPERIENCE = [
     stack: ['Billing & Inventory System', 'Agentic AI Pipeline', 'CRM Automation', 'Local SEO Analytics']
   },
   {
+    arc: 'ARC III · FINTECH & AI APIS',
     role: 'Software Engineering Intern',
     company: 'Insnapsys Technologies Pvt. Ltd.',
     mode: 'Onsite · Nashik',
@@ -859,6 +861,7 @@ export const EXPERIENCE = [
     stack: ['FastAPI', 'Django', 'Laravel (PHP)', 'PostgreSQL', 'FinDesk']
   },
   {
+    arc: 'ARC II · CLOUD EDTECH',
     role: 'Backend & UI/UX Intern',
     company: 'Prime Academy',
     mode: 'Hybrid · Nashik',
@@ -871,6 +874,7 @@ export const EXPERIENCE = [
     stack: ['Backend Services', 'Authentication', 'Session Management', 'UI/UX Design']
   },
   {
+    arc: 'ARC I · FOUNDATIONS',
     role: 'Backend Intern',
     company: 'Calibers Infotech',
     mode: 'Onsite · Nashik',

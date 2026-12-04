@@ -11,11 +11,11 @@ export default function BentoDiagram({ system }) {
         {steps.map((step) => (
           <div
             key={step.step}
-            className="min-w-0 rounded-md border hairline surface-card-solid px-2 py-1.5"
+            className="min-w-0 rounded-md border hairline surface-card-solid rune-bevel px-2 py-1.5"
           >
             <div className="flex items-center justify-between text-[9px] font-mono font-semibold">
               <span style={{ color: accent.hex }}>{step.step}</span>
-              <span className="ink-muted">→</span>
+              <span className="ink-gold">→</span>
             </div>
             <div className="text-[10px] font-medium ink-primary leading-tight mt-0.5 line-clamp-2">
               {step.label}

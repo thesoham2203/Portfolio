@@ -1,18 +1,19 @@
 import React, { useEffect, useState } from 'react'
 import { ACHIEVEMENTS, GITHUB_FALLBACK, LEADERSHIP, PROFILE, SKILLS } from '../data/portfolioData'
+import { formatBounty } from '../utils/gameState'
 import { Icon } from './Icons'
 
 const LANG_COLORS = {
-  Python: '#6366f1',
+  Python: '#d6a34f',
   TypeScript: '#10b981',
-  JavaScript: '#0ea5e9',
-  PHP: '#f59e0b',
-  C: '#ec4899',
-  'C++': '#ec4899',
-  CSS: '#a855f7'
+  JavaScript: '#38bdf8',
+  PHP: '#f43f5e',
+  C: '#a855f7',
+  'C++': '#a855f7',
+  CSS: '#fb923c'
 }
 
-export default function CredentialsSection({ onSelectSystem }) {
+export default function CredentialsSection({ progression, onSelectSystem }) {
   const [gh, setGh] = useState({
     followers: GITHUB_FALLBACK.followers,
     publicRepos: GITHUB_FALLBACK.publicRepos,
@@ -55,7 +56,7 @@ export default function CredentialsSection({ onSelectSystem }) {
             name,
             count,
             pct,
-            color: LANG_COLORS[name] || '#ec4899'
+            color: LANG_COLORS[name] || '#a855f7'
           }
         })
 
@@ -77,18 +78,28 @@ export default function CredentialsSection({ onSelectSystem }) {
   }, [])
 
   return (
-    <section id="credentials" className="py-14 border-b hairline scroll-mt-16 space-y-10">
+    <section id="credentials" className="py-12 border-b hairline scroll-mt-16 space-y-10">
       <div className="space-y-4">
-        <div className="space-y-1.5">
-          <div className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            Verified Credentials
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-1.5">
+            <div className="text-xs font-mono uppercase tracking-wider ink-gold">
+              Trophy Room & Dossier Stats
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight ink-primary">
+              Awards, Copyright & Leadership
+            </h2>
+            <p className="text-sm ink-secondary">
+              National hackathons, registered software IP, and technical community leadership.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight ink-primary">
-            Awards, Copyright & Leadership
-          </h2>
-          <p className="text-sm ink-secondary">
-            National hackathons, registered software IP, and technical community leadership.
-          </p>
+
+          <div className="rounded-xl border hairline-strong surface-card px-3.5 py-2 text-xs font-mono flex items-center gap-3 shrink-0">
+            <span className="ink-gold font-bold">{progression.rankTitle}</span>
+            <span className="ink-muted">·</span>
+            <span className="text-emerald-600 dark:text-emerald-400">
+              {progression.missionsCleared}/3 Missions · ฿ {formatBounty(progression.totalBounty)}
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -102,17 +113,18 @@ export default function CredentialsSection({ onSelectSystem }) {
                 onClick={
                   clickable ? () => onSelectSystem(ach.systemId, 'architecture', true) : undefined
                 }
-                className={`text-left rounded-2xl border hairline surface-card p-4 transition-all ${
+                className={`text-left rounded-2xl border hairline surface-card rune-bevel p-4 transition-all ${
                   clickable ? 'hover:hairline-strong hover:-translate-y-0.5 cursor-pointer group' : ''
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                    {ach.rank}
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold ink-gold">
+                    <Icon name="trophy" className="w-3.5 h-3.5" />
+                    <span>{ach.rank}</span>
                   </span>
                   <span className="text-xs font-mono ink-muted">{ach.year}</span>
                 </div>
-                <div className="text-sm font-display font-semibold ink-primary mt-1.5 flex items-center justify-between gap-2">
+                <div className="text-sm font-display font-bold ink-primary mt-1.5 flex items-center justify-between gap-2">
                   <span>{ach.title}</span>
                   {clickable && (
                     <Icon
@@ -134,17 +146,17 @@ export default function CredentialsSection({ onSelectSystem }) {
                 <span>{lead.org}</span>
                 <span>{lead.period}</span>
               </div>
-              <div className="text-sm font-display font-semibold ink-primary mt-1">{lead.role}</div>
+              <div className="text-sm font-display font-bold ink-primary mt-1">{lead.role}</div>
               <p className="text-xs ink-secondary mt-0.5 leading-relaxed">{lead.detail}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Capabilities + GitHub Signal */}
+      {/* Loadout + GTA Player Stat Bars */}
       <div className="space-y-4">
-        <h3 className="text-sm font-mono uppercase tracking-wider ink-muted">
-          Technical Capabilities & GitHub Activity
+        <h3 className="text-sm font-mono uppercase tracking-wider ink-gold">
+          Equipped Tech Loadout & GitHub Telemetry
         </h3>
 
         <div className="rounded-2xl border hairline surface-card divide-y hairline">
@@ -167,10 +179,10 @@ export default function CredentialsSection({ onSelectSystem }) {
           ))}
         </div>
 
-        <div className="rounded-2xl border hairline surface-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl border hairline-strong surface-card codex-frame p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-sm font-semibold ink-primary">
-              <Icon name="github" className="w-4 h-4" />
+              <Icon name="github" className="w-4 h-4 ink-gold" />
               <span>@{PROFILE.handle}</span>
               <span className="text-xs font-mono ink-muted">
                 · {gh.publicRepos} public repos · {gh.stars} stars · {gh.followers} followers
@@ -187,7 +199,7 @@ export default function CredentialsSection({ onSelectSystem }) {
           </div>
 
           <div className="w-full sm:w-56 space-y-2 shrink-0">
-            <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800">
+            <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800/90 border hairline">
               {gh.languages.map((lang) => (
                 <div
                   key={lang.name}
@@ -200,9 +212,9 @@ export default function CredentialsSection({ onSelectSystem }) {
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-300 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-mono ink-gold hover:underline"
             >
-              <span>Browse all repositories</span>
+              <span>Inspect GitHub Fleet</span>
               <Icon name="external" className="w-3 h-3" />
             </a>
           </div>

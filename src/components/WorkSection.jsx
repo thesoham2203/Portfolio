@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { PROFILE, PROJECT_CATEGORIES, SYSTEMS } from '../data/portfolioData'
 import { getAccent } from '../utils/accentStyles'
+import { SYSTEM_GAME_META } from '../utils/gameState'
 import BentoDiagram from './BentoDiagram'
 import { Icon } from './Icons'
 import LiveDemoRunner from './LiveDemoRunner'
@@ -8,8 +9,12 @@ import LiveDemoRunner from './LiveDemoRunner'
 export default function WorkSection({
   selectedSystemId,
   workbenchTab,
+  completedMissions = [],
   onSelectSystem,
-  onTabChange
+  onTabChange,
+  onMissionComplete,
+  sfxEnabled,
+  playSfx
 }) {
   const [category, setCategory] = useState('all')
   const [activeStepIdx, setActiveStepIdx] = useState(0)
@@ -40,6 +45,7 @@ export default function WorkSection({
 
   const handleCategoryChange = (nextCategory) => {
     setCategory(nextCategory)
+    playSfx(sfxEnabled, 'click')
     const nextList =
       nextCategory === 'all'
         ? featuredSystems
@@ -50,22 +56,25 @@ export default function WorkSection({
   }
 
   const accent = getAccent(activeSystem.category)
+  const gameMeta = SYSTEM_GAME_META[activeSystem.id] || { stars: 4, codename: 'OP-SYS', rune: 'ᛟ' }
   const activeStep = activeSystem.flowSteps[activeStepIdx] || activeSystem.flowSteps[0]
   const showDemo = activeSystem.hasLiveDemo && workbenchTab === 'demo'
+  const missionCleared =
+    activeSystem.sandboxId && completedMissions.includes(activeSystem.sandboxId)
 
   return (
-    <section id="work" className="py-14 border-b hairline scroll-mt-16 space-y-10">
-      {/* Header + Filter Bar */}
+    <section id="work" className="py-12 border-b hairline scroll-mt-16 space-y-10">
+      {/* Header + Domain Filter Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            Interactive Engineering Workbench
+          <div className="text-xs font-mono uppercase tracking-wider ink-gold">
+            System Codex & Heist Board
           </div>
           <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight ink-primary">
-            Systems Architecture
+            Equipped Arsenal & Missions
           </h2>
           <p className="text-sm ink-secondary max-w-2xl">
-            Select any system to inspect its request pipeline, engineering trade-offs, and runnable client-side sandboxes directly on the page.
+            Inspect any system’s 4 Runic pipeline slots, Threat-to-Countermeasure trade-offs, and launch scored live missions directly in the browser.
           </p>
         </div>
 
@@ -79,7 +88,7 @@ export default function WorkSection({
                 onClick={() => handleCategoryChange(cat.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
                   active
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/20'
+                    ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 border-amber-500 font-bold shadow-sm'
                     : 'surface-card hairline ink-secondary hover:ink-primary'
                 }`}
               >
@@ -90,18 +99,22 @@ export default function WorkSection({
         </div>
       </div>
 
-      {/* Part A: 2-Column Spacious Workbench */}
+      {/* Part A: 2-Column God of War Codex + GTA Heist Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Mobile Horizontal Selector (< lg) */}
         <div className="lg:hidden flex gap-2 overflow-x-auto pb-1">
           {railSystems.map((sys) => {
             const selected = sys.id === activeSystem.id
             const sysAccent = getAccent(sys.category)
+            const cleared = sys.sandboxId && completedMissions.includes(sys.sandboxId)
             return (
               <button
                 key={sys.id}
                 type="button"
-                onClick={() => onSelectSystem(sys.id, 'architecture', false)}
+                onClick={() => {
+                  playSfx(sfxEnabled, 'click')
+                  onSelectSystem(sys.id, 'architecture', false)
+                }}
                 className={`shrink-0 px-3 py-2 rounded-xl border text-left transition-all flex items-center gap-2 ${
                   selected ? `${sysAccent.activeBorder} ${sysAccent.glow}` : 'hairline surface-card'
                 }`}
@@ -110,42 +123,64 @@ export default function WorkSection({
                 <span className="text-xs font-semibold ink-primary whitespace-nowrap">
                   {sys.name}
                 </span>
+                {cleared && <span className="text-[10px] font-mono text-emerald-400">✓</span>}
               </button>
             )
           })}
         </div>
 
-        {/* Desktop Left Rail (lg+) */}
+        {/* Desktop Left Rail ("Equipped Arsenal") */}
         <div className="hidden lg:flex lg:col-span-4 flex-col gap-2">
           {railSystems.map((sys) => {
             const selected = sys.id === activeSystem.id
             const sysAccent = getAccent(sys.category)
+            const sysMeta = SYSTEM_GAME_META[sys.id] || { stars: 4, rune: 'ᛟ' }
+            const cleared = sys.sandboxId && completedMissions.includes(sys.sandboxId)
             return (
               <button
                 key={sys.id}
                 type="button"
-                onClick={() => onSelectSystem(sys.id, 'architecture', false)}
-                className={`w-full text-left rounded-xl border p-3.5 transition-all ${
+                onClick={() => {
+                  playSfx(sfxEnabled, 'click')
+                  onSelectSystem(sys.id, 'architecture', false)
+                }}
+                className={`w-full text-left rounded-xl border p-3.5 rune-bevel transition-all ${
                   selected
                     ? `${sysAccent.activeBorder} ${sysAccent.glow}`
                     : 'hairline surface-card hover:hairline-strong'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className={`w-2 h-2 rounded-full shrink-0 ${sysAccent.dot}`} />
-                    <span className="text-sm font-display font-semibold ink-primary truncate">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className="w-6 h-6 rounded-md border hairline surface-subtle flex items-center justify-center font-display text-xs font-bold shrink-0"
+                      style={{ color: sysAccent.hex }}
+                    >
+                      {sysMeta.rune}
+                    </span>
+                    <span className="text-sm font-display font-bold ink-primary truncate">
                       {sys.name}
                     </span>
                   </div>
-                  {sys.hasLiveDemo && (
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shrink-0">
-                      Live
+
+                  {sys.hasLiveDemo ? (
+                    <span
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-mono border shrink-0 ${
+                        cleared
+                          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                          : 'bg-amber-500/15 ink-gold border-amber-500/35'
+                      }`}
+                    >
+                      {cleared ? 'Passed ✓' : 'Mission'}
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-mono ink-gold shrink-0">
+                      {'★'.repeat(sysMeta.stars)}
                     </span>
                   )}
                 </div>
 
-                <div className="text-[11px] font-mono ink-muted mt-1 truncate pl-4">
+                <div className="text-[11px] font-mono ink-muted mt-1.5 truncate pl-8">
                   {sys.domain} · {sys.period}
                 </div>
               </button>
@@ -153,15 +188,18 @@ export default function WorkSection({
           })}
         </div>
 
-        {/* Right Spacious Stage */}
-        <div className="lg:col-span-8 rounded-2xl border hairline-strong surface-card shadow-xl overflow-hidden">
-          {/* Stage Top Bar */}
+        {/* Right Stage: Mission Briefing & Runic Blueprint */}
+        <div className="lg:col-span-8 rounded-2xl border hairline-strong surface-card codex-frame overflow-hidden">
           <div className="p-5 sm:p-6 border-b hairline space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono border ${accent.badge}`}>
                     {activeSystem.domain}
+                  </span>
+                  <span className="text-[11px] font-mono ink-gold">
+                    {gameMeta.codename} · {'★'.repeat(gameMeta.stars)}
+                    {'☆'.repeat(5 - gameMeta.stars)}
                   </span>
                   <span className="text-xs font-mono ink-muted">{activeSystem.period}</span>
                 </div>
@@ -223,28 +261,35 @@ export default function WorkSection({
               </div>
 
               {activeSystem.hasLiveDemo && (
-                <div className="inline-flex rounded-lg border hairline surface-subtle p-1 gap-1 shrink-0">
+                <div className="inline-flex rounded-lg border hairline-strong surface-subtle p-1 gap-1 shrink-0">
                   <button
                     type="button"
-                    onClick={() => onTabChange('architecture')}
+                    onClick={() => {
+                      playSfx(sfxEnabled, 'click')
+                      onTabChange('architecture')
+                    }}
                     className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                       !showDemo
                         ? 'surface-card-solid border hairline-strong ink-primary shadow-sm'
                         : 'ink-secondary hover:ink-primary'
                     }`}
                   >
-                    Architecture
+                    Blueprint & Runes
                   </button>
                   <button
                     type="button"
-                    onClick={() => onTabChange('demo')}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-colors ${
+                    onClick={() => {
+                      playSfx(sfxEnabled, 'rune')
+                      onTabChange('demo')
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-hud font-bold uppercase tracking-wider transition-colors ${
                       showDemo
-                        ? 'bg-emerald-600 text-white shadow-sm'
-                        : 'text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10'
+                        ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-sm'
+                        : 'ink-gold hover:bg-amber-500/15'
                     }`}
                   >
                     <Icon name="play" className="w-3 h-3" />
+                    <span>{missionCleared ? 'Mission Passed ✓' : 'Play Mission'}</span>
                   </button>
                 </div>
               )}
@@ -254,15 +299,21 @@ export default function WorkSection({
           {/* Stage Body */}
           <div className="p-5 sm:p-6 space-y-6">
             {showDemo ? (
-              <LiveDemoRunner sandboxId={activeSystem.sandboxId} />
+              <LiveDemoRunner
+                sandboxId={activeSystem.sandboxId}
+                completedMissions={completedMissions}
+                onMissionComplete={onMissionComplete}
+                sfxEnabled={sfxEnabled}
+                playSfx={playSfx}
+              />
             ) : (
               <>
-                {/* 1. Interactive Blueprint Pipeline */}
+                {/* 1. 4 Runic Pipeline Slots */}
                 <div className="rounded-xl border hairline surface-subtle p-4 space-y-3 blueprint-dots">
                   <div className="flex items-center justify-between text-[11px] font-mono ink-muted">
-                    <span>SYSTEM PIPELINE (CLICK ANY NODE TO INSPECT)</span>
+                    <span className="ink-gold">RUNIC PIPELINE SLOTS (CLICK NODE TO INSPECT)</span>
                     <span>
-                      Step {activeStepIdx + 1}/{activeSystem.flowSteps.length}
+                      Slot {activeStepIdx + 1}/{activeSystem.flowSteps.length}
                     </span>
                   </div>
 
@@ -273,16 +324,19 @@ export default function WorkSection({
                         <button
                           key={step.step}
                           type="button"
-                          onClick={() => setActiveStepIdx(idx)}
-                          className={`text-left rounded-xl border p-3 transition-all relative ${
+                          onClick={() => {
+                            setActiveStepIdx(idx)
+                            playSfx(sfxEnabled, 'rune')
+                          }}
+                          className={`text-left rounded-xl border p-3 rune-bevel transition-all relative ${
                             isActive
                               ? `${accent.activeBorder} ${accent.glow}`
                               : 'hairline surface-card-solid hover:hairline-strong'
                           }`}
                         >
                           <div className="flex items-center justify-between text-[11px] font-mono">
-                            <span className={isActive ? `${accent.text} font-semibold` : 'ink-muted'}>
-                              {step.step}
+                            <span className={isActive ? `${accent.text} font-bold` : 'ink-gold'}>
+                              [{step.step}]
                             </span>
                             {idx < activeSystem.flowSteps.length - 1 && (
                               <span className="hidden md:inline ink-muted">→</span>
@@ -300,12 +354,12 @@ export default function WorkSection({
                   </div>
 
                   {activeStep && (
-                    <div className="rounded-lg border hairline surface-card-solid p-3.5 space-y-1.5">
+                    <div className="rounded-lg border hairline-strong surface-card-solid p-3.5 space-y-1.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-semibold ink-primary">
-                          {activeStep.step} · {activeStep.label}
+                          Rune {activeStep.step} · {activeStep.label}
                         </span>
-                        <code className="text-[11px] font-mono px-2 py-0.5 rounded surface-subtle border hairline ink-secondary">
+                        <code className="text-[11px] font-mono px-2 py-0.5 rounded surface-subtle border hairline ink-gold">
                           {activeStep.endpoint}
                         </code>
                       </div>
@@ -316,7 +370,7 @@ export default function WorkSection({
                   )}
                 </div>
 
-                {/* 2. Engineering Trade-offs */}
+                {/* 2. Heist Plan: Obstacle -> Countermeasure */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {activeSystem.tradeOffs.map((item, idx) => (
                     <div
@@ -325,7 +379,7 @@ export default function WorkSection({
                     >
                       <div>
                         <span className="text-[10px] font-mono uppercase tracking-wider text-rose-600 dark:text-rose-400">
-                          Problem
+                          Threat / Obstacle
                         </span>
                         <p className="text-xs leading-relaxed ink-secondary mt-0.5">
                           {item.problem}
@@ -333,7 +387,7 @@ export default function WorkSection({
                       </div>
                       <div className="pt-2 border-t hairline">
                         <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                          Architectural Decision
+                          Architectural Countermeasure
                         </span>
                         <p className="text-xs leading-relaxed ink-primary mt-0.5">
                           {item.decision}
@@ -343,7 +397,7 @@ export default function WorkSection({
                   ))}
                 </div>
 
-                {/* 3. Repo Map & Trust Boundary */}
+                {/* 3. Repo Map & Containment Spec */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   <div className="rounded-xl border hairline surface-subtle p-4 space-y-2">
                     <div className="text-[11px] font-mono uppercase tracking-wider ink-muted">
@@ -366,7 +420,7 @@ export default function WorkSection({
                   <div className="rounded-xl border hairline surface-subtle p-4 space-y-2">
                     <div className="text-[11px] font-mono uppercase tracking-wider ink-muted flex items-center gap-1.5">
                       <Icon name="shield" className="w-3.5 h-3.5 text-emerald-500" />
-                      <span>Security & Trust Boundary</span>
+                      <span>Containment & Trust Spec</span>
                     </div>
                     <dl className="space-y-1.5 text-xs">
                       <div>
@@ -390,18 +444,18 @@ export default function WorkSection({
         </div>
       </div>
 
-      {/* Part B: Bento Grid for Specialized ML, RAG & Accessibility Systems */}
+      {/* Part B: The Grand Fleet Archive (3x2 Bento Grid) */}
       <div className="space-y-4 pt-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-base sm:text-lg font-display font-bold ink-primary">
-              Specialized AI, RAG & Edge Systems
+              The Grand Fleet Archive — Specialized AI & Edge Systems
             </h3>
             <p className="text-xs ink-muted">
-              Click any card to load its full pipeline and trade-offs into the workbench above.
+              Click any territory card to equip its pipeline and trade-offs into the Codex above.
             </p>
           </div>
-          <span className="text-xs font-mono ink-muted">{secondarySystems.length} systems</span>
+          <span className="text-xs font-mono ink-gold">{secondarySystems.length} systems</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -411,7 +465,7 @@ export default function WorkSection({
             return (
               <div
                 key={sys.id}
-                className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all ${
+                className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-4 rune-bevel transition-all ${
                   isLoaded
                     ? `${sysAccent.activeBorder} ${sysAccent.glow}`
                     : 'hairline surface-card hover:hairline-strong'
@@ -427,7 +481,7 @@ export default function WorkSection({
                       </span>
                       <span className="text-[11px] font-mono ink-muted">{sys.period}</span>
                     </div>
-                    <h4 className="text-base font-display font-semibold ink-primary pt-1">
+                    <h4 className="text-base font-display font-bold ink-primary pt-1">
                       {sys.name}
                     </h4>
                     <p className="text-xs leading-relaxed ink-secondary line-clamp-3">
@@ -439,10 +493,13 @@ export default function WorkSection({
                 <div className="flex items-center justify-between gap-2 pt-2 border-t hairline">
                   <button
                     type="button"
-                    onClick={() => onSelectSystem(sys.id, 'architecture', true)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-300 hover:underline"
+                    onClick={() => {
+                      playSfx(sfxEnabled, 'click')
+                      onSelectSystem(sys.id, 'architecture', true)
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium ink-gold hover:underline"
                   >
-                    <span>Load in Workbench</span>
+                    <span>Equip in Codex</span>
                     <Icon name="arrowRight" className="w-3.5 h-3.5" />
                   </button>
 
@@ -461,7 +518,7 @@ export default function WorkSection({
             )
           })}
 
-          {/* Balanced 6th Bento Card: Full GitHub Archive */}
+          {/* Balanced 6th Card: Full GitHub Fleet */}
           <a
             href={PROFILE.github}
             target="_blank"
@@ -470,14 +527,14 @@ export default function WorkSection({
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono border hairline surface-card ink-secondary">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono border hairline surface-card ink-gold">
                   31 Public Repositories
                 </span>
                 <Icon name="external" className="w-4 h-4 ink-muted group-hover:ink-primary" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-base font-display font-semibold ink-primary">
-                  More Open-Source Work
+                <h4 className="text-base font-display font-bold ink-primary">
+                  More Open-Source Fleet
                 </h4>
                 <p className="text-xs leading-relaxed ink-secondary">
                   Includes FinWise-Teen (Next.js), AI Smart Irrigation (IoT + ML), ISL-Recognition, GestureGuru Flutter, and Construction Chain Portal.
@@ -485,7 +542,7 @@ export default function WorkSection({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 pt-2 border-t hairline text-xs font-medium text-indigo-600 dark:text-indigo-300">
+            <div className="flex items-center gap-1.5 pt-2 border-t hairline text-xs font-medium ink-gold">
               <Icon name="github" className="w-3.5 h-3.5" />
               <span>Browse github.com/{PROFILE.handle}</span>
               <Icon name="arrowRight" className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
