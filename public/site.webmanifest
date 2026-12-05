@@ -1,11 +1,11 @@
 {
-  "name": "Soham Penshanwar — The Sovereign Codex",
-  "short_name": "Soham Codex",
-  "description": "Interactive tactical developer portfolio showcasing privacy-first AI systems, fintech compliance gateways, and full-stack software engineering.",
+  "name": "Soham Penshanwar -The Long Take",
+  "short_name": "Soham Penshanwar",
+  "description": "Privacy-first AI systems, compliance-grade financial backends, and reliable full-stack engineering.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07080d",
-  "theme_color": "#d6a34f",
+  "background_color": "#0C1A2B",
+  "theme_color": "#0C1A2B",
   "orientation": "portrait-primary",
   "icons": [
     {

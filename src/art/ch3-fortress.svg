@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Storm sea cliffs -->
+  <path d="M0 408 L80 320 L180 345 L240 408 Z" fill="#1E293B" />
+  <path d="M960 408 L1040 310 L1145 335 L1200 408 Z" fill="#1E293B" />
+  <!-- Fortress curtain wall -->
+  <rect x="170" y="286" width="860" height="124" fill="#111C2D" />
+  <!-- Battlements -->
+  <path d="M170 286 V268 H210 V286 H250 V268 H290 V286 H330 V268 H370 V286 H410 V268 H450 V286 H490 V268 H530 V286 H570 V268 H610 V286 H650 V268 H690 V286 H730 V268 H770 V286 H810 V268 H850 V286 H890 V268 H930 V286 H970 V268 H1010 V286" fill="#111C2D" />
+
+  <!-- Gate 1: Consent Request & Auth -->
+  <g data-gate="1">
+    <rect x="230" y="246" width="120" height="164" fill="#0B1422" />
+    <path d="M262 410 V342 A28 28 0 0 1 318 342 V410 Z" fill="#27364B" />
+    <g class="fortress-gate-door">
+      <rect x="262" y="314" width="56" height="96" fill="#09111C" stroke="#FFC24B" stroke-width="1.5" opacity="0.95" />
+      <line x1="276" y1="314" x2="276" y2="410" stroke="#1E2D42" stroke-width="2" />
+      <line x1="290" y1="314" x2="290" y2="410" stroke="#1E2D42" stroke-width="2" />
+      <line x1="304" y1="314" x2="304" y2="410" stroke="#1E2D42" stroke-width="2" />
+    </g>
+    <circle cx="290" cy="274" r="5" fill="#FFC24B" />
+  </g>
+
+  <!-- Gate 2: Policy & RBAC Gate -->
+  <g data-gate="2">
+    <rect x="435" y="232" width="126" height="178" fill="#0B1422" />
+    <path d="M470 410 V342 A28 28 0 0 1 526 342 V410 Z" fill="#27364B" />
+    <g class="fortress-gate-door">
+      <rect x="470" y="314" width="56" height="96" fill="#09111C" stroke="#FFC24B" stroke-width="1.5" opacity="0.95" />
+      <line x1="484" y1="314" x2="484" y2="410" stroke="#1E2D42" stroke-width="2" />
+      <line x1="498" y1="314" x2="498" y2="410" stroke="#1E2D42" stroke-width="2" />
+      <line x1="512" y1="314" x2="512" y2="410" stroke="#1E2D42" stroke-width="2" />
+    </g>
+    <circle cx="498" cy="264" r="5" fill="#FFC24B" />
+  </g>
+
+  <!-- Gate 3: Field Tokenization -->
+  <g data-gate="3">
+    <rect x="645" y="232" width="126" height="178" fill="#0B1422" />
+    <path d="M680 410 V342 A28 28 0 0 1 736 342 V410 Z" fill="#27364B" />
+    <g class="fortress-gate-door">
+      <rect x="680" y="314" width="56" height="96" fill="#09111C" stroke="#FFC24B" stroke-width="1.5" opacity="0.95" />
+      <line x1="694" y1="314" x2="694" y2="410" stroke="#1E2D42" stroke-width="2" />
+      <line x1="708" y1="314" x2="708" y2="410" stroke="#1E2D42" stroke-width="2" />
+      <line x1="722" y1="314" x2="722" y2="410" stroke="#1E2D42" stroke-width="2" />
+    </g>
+    <circle cx="708" cy="264" r="5" fill="#FFC24B" />
+  </g>
+
+  <!-- Gate 4: Ephemeral Vault & Audit -->
+  <g data-gate="4">
+    <rect x="850" y="246" width="120" height="164" fill="#0B1422" />
+    <path d="M882 410 V342 A28 28 0 0 1 938 342 V410 Z" fill="#27364B" />
+    <g class="fortress-gate-door">
+      <rect x="882" y="314" width="56" height="96" fill="#09111C" stroke="#FFC24B" stroke-width="1.5" opacity="0.95" />
+      <line x1="896" y1="314" x2="896" y2="410" stroke="#1E2D42" stroke-width="2" />
+      <line x1="910" y1="314" x2="910" y2="410" stroke="#1E2D42" stroke-width="2" />
+      <line x1="924" y1="314" x2="924" y2="410" stroke="#1E2D42" stroke-width="2" />
+    </g>
+    <circle cx="910" cy="274" r="5" fill="#FFC24B" />
+  </g>
+
+  <!-- Storm swell -->
+  <path d="M0 404 Q120 384 240 404 T480 400 T720 406 T960 398 T1200 404 L1200 520 L0 520 Z" fill="#0B1624" />
+</svg>

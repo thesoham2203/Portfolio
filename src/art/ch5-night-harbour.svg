@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Night headland & lighthouse -->
+  <path d="M0 374 Q260 342 520 372 Q790 395 1040 340 L1200 356 L1200 520 L0 520 Z" fill="#0F2034" />
+  <!-- Lighthouse on left headland -->
+  <path d="M180 372 L192 250 L216 250 L228 372 Z" fill="#091524" />
+  <rect x="188" y="236" width="32" height="16" fill="#091524" />
+  <polygon points="184,236 204,218 224,236" fill="#091524" />
+  <circle cx="204" cy="244" r="6" fill="#FFC24B" />
+  <!-- Harbour quay on right -->
+  <rect x="740" y="378" width="380" height="14" fill="#07111D" />
+  <rect x="770" y="392" width="14" height="72" fill="#07111D" />
+  <rect x="880" y="392" width="14" height="72" fill="#07111D" />
+  <rect x="990" y="392" width="14" height="72" fill="#07111D" />
+  <!-- Three harbour lanterns -->
+  <rect x="765" y="324" width="5" height="54" fill="#07111D" />
+  <circle cx="767.5" cy="322" r="6" fill="#FFC24B" />
+  <rect x="895" y="324" width="5" height="54" fill="#07111D" />
+  <circle cx="897.5" cy="322" r="6" fill="#FFC24B" />
+  <rect x="1025" y="324" width="5" height="54" fill="#07111D" />
+  <circle cx="1027.5" cy="322" r="6" fill="#FFC24B" />
+  <!-- Calm reflections -->
+  <ellipse cx="204" cy="424" rx="48" ry="5" fill="#FFC24B" opacity="0.18" />
+  <ellipse cx="768" cy="432" rx="34" ry="4.5" fill="#FFC24B" opacity="0.22" />
+  <ellipse cx="898" cy="432" rx="34" ry="4.5" fill="#FFC24B" opacity="0.22" />
+  <ellipse cx="1028" cy="432" rx="34" ry="4.5" fill="#FFC24B" opacity="0.22" />
+  <!-- Night water -->
+  <path d="M0 412 Q240 402 480 412 T960 411 T1200 412 L1200 520 L0 520 Z" fill="#081320" />
+</svg>
