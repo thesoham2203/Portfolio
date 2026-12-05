@@ -7,6 +7,9 @@ export default function Hud({
   onJumpToStation,
   autoSailing = false,
   onStopAutoSail,
+  soundOn = false,
+  onToggleSound,
+  onOpenLog,
   showResumeBanner,
   onDismissBanner
 }) {
@@ -83,6 +86,28 @@ export default function Hud({
             </button>
           )}
 
+          <button
+            type="button"
+            onClick={onToggleSound}
+            aria-pressed={soundOn}
+            aria-label={soundOn ? 'Mute ambient sea audio' : 'Enable ambient sea audio'}
+            className={`hidden sm:inline-flex pointer-events-auto items-center min-h-[44px] px-3 py-2 rounded-md bg-[#0C1A2B]/95 border text-xs sm:text-sm font-medium transition-colors ${
+              soundOn
+                ? 'border-[#FFC24B] text-[#FFC24B]'
+                : 'border-[#E8F1EF]/25 text-[#B6CBC6] hover:border-[#FFC24B] hover:text-[#E8F1EF]'
+            }`}
+          >
+            {soundOn ? 'Sound: On' : 'Sound: Off'}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenLog}
+            className="hidden sm:inline-flex pointer-events-auto items-center min-h-[44px] px-3.5 py-2 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs sm:text-sm font-medium text-[#E8F1EF] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors"
+          >
+            The Log
+          </button>
+
           {/* Always-visible recruiter escape hatch */}
           <Link
             to="/resume"
@@ -93,18 +118,39 @@ export default function Hud({
         </div>
       </header>
 
-      {autoSailing && (
-        <div className="sm:hidden max-w-6xl mx-auto px-2 pt-1.5 flex justify-end">
+      {/* Mobile secondary bar (< sm) keeps 390px top row uncluttered while >=44px tap targets */}
+      <div className="sm:hidden max-w-6xl mx-auto px-2 pt-1.5 flex items-center justify-end gap-1.5">
+        {autoSailing && (
           <button
             type="button"
             onClick={onStopAutoSail}
             aria-label="Pause automatic sailing"
-            className="pointer-events-auto inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-md bg-[#FFC24B] text-[#0C1A2B] text-xs font-semibold shadow-lg"
+            className="pointer-events-auto inline-flex items-center min-h-[44px] px-3 py-1.5 rounded-md bg-[#FFC24B] text-[#0C1A2B] text-xs font-semibold shadow-lg"
           >
             Pause sail
           </button>
-        </div>
-      )}
+        )}
+        <button
+          type="button"
+          onClick={onToggleSound}
+          aria-pressed={soundOn}
+          aria-label={soundOn ? 'Mute ambient sea audio' : 'Enable ambient sea audio'}
+          className={`pointer-events-auto inline-flex items-center min-h-[44px] px-3 py-1.5 rounded-md bg-[#0C1A2B]/95 border text-xs font-medium ${
+            soundOn
+              ? 'border-[#FFC24B] text-[#FFC24B]'
+              : 'border-[#E8F1EF]/25 text-[#B6CBC6]'
+          }`}
+        >
+          {soundOn ? 'Sound: On' : 'Sound: Off'}
+        </button>
+        <button
+          type="button"
+          onClick={onOpenLog}
+          className="pointer-events-auto inline-flex items-center min-h-[44px] px-3 py-1.5 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs font-medium text-[#E8F1EF]"
+        >
+          The Log
+        </button>
+      </div>
     </div>
   )
 }

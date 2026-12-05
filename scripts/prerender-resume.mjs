@@ -17,6 +17,10 @@ if (schemaErrors.length > 0) {
 }
 console.log('story.json schema validated.')
 
+// 1b. Sync story.json into api/_storyData.js so Edge functions share the exact single source of truth
+const storyExport = `// Auto-generated from src/data/story.json by scripts/prerender-resume.mjs\nexport const STORY_DATA = ${JSON.stringify(story)}\n`
+fs.writeFileSync(path.join(rootDir, 'api/_storyData.js'), storyExport, 'utf8')
+
 // 2. Build SSR bundle for ResumePage
 await build({
   logLevel: 'silent',

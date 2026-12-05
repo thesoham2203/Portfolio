@@ -19,6 +19,7 @@ import ChapterFive from './stations/ChapterFive'
 
 const LazyProjectModal = lazy(() => import('./ProjectModal'))
 const LazyPosterModal = lazy(() => import('../poster/PosterModal'))
+const LazyLogModal = lazy(() => import('./LogModal'))
 
 const STATION_THRESHOLDS = [0, 0.14, 0.32, 0.50, 0.70, 0.88]
 const STATION_CENTERS = [0, 0.2, 0.4, 0.6, 0.8, 1.0]
@@ -65,6 +66,10 @@ export default function VoyagePage() {
   const [modalProject, setModalProject] = useState(null)
   const [modalTab, setModalTab] = useState('blueprint')
   const [posterOpen, setPosterOpen] = useState(false)
+  const [logOpen, setLogOpen] = useState(false)
+  const [logMessages, setLogMessages] = useState([])
+  const [soundOn, setSoundOn] = useState(false)
+  const audioModRef = useRef(null)
 
   const showResumeBanner = useMemo(() => {
     if (bannerDismissed) return false
@@ -204,7 +209,25 @@ export default function VoyagePage() {
 
   useEffect(() => () => {
     if (sailRafRef.current) cancelAnimationFrame(sailRafRef.current)
+    audioModRef.current?.stopAmbientAudio()
   }, [])
+
+  const toggleSound = useCallback(async () => {
+    if (soundOn) {
+      audioModRef.current?.stopAmbientAudio()
+      setSoundOn(false)
+      return
+    }
+    const mod = audioModRef.current || (await import('./ambientAudio'))
+    audioModRef.current = mod
+    const started = mod.startAmbientAudio(activeStation === 3 ? 1 : 0)
+    if (started) setSoundOn(true)
+  }, [soundOn, activeStation])
+
+  useEffect(() => {
+    if (!soundOn || !audioModRef.current) return
+    audioModRef.current.updateAmbientStorm(activeStation === 3 ? 1 : 0)
+  }, [soundOn, activeStation])
 
   const jumpToStation = useCallback(
     (idx) => {
@@ -302,6 +325,12 @@ export default function VoyagePage() {
           onJumpToStation={jumpToStation}
           autoSailing={autoSailing}
           onStopAutoSail={stopAutoSail}
+          soundOn={soundOn}
+          onToggleSound={toggleSound}
+          onOpenLog={() => {
+            stopAutoSail()
+            setLogOpen(true)
+          }}
           showResumeBanner={showResumeBanner}
           onDismissBanner={() => setBannerDismissed(true)}
         />
@@ -344,6 +373,14 @@ export default function VoyagePage() {
           {posterOpen && (
             <LazyPosterModal open={posterOpen} onClose={() => setPosterOpen(false)} />
           )}
+          {logOpen && (
+            <LazyLogModal
+              open={logOpen}
+              onClose={() => setLogOpen(false)}
+              messages={logMessages}
+              onUpdateMessages={setLogMessages}
+            />
+          )}
         </Suspense>
       </div>
     )
@@ -357,6 +394,12 @@ export default function VoyagePage() {
         onJumpToStation={jumpToStation}
         autoSailing={autoSailing}
         onStopAutoSail={stopAutoSail}
+        soundOn={soundOn}
+        onToggleSound={toggleSound}
+        onOpenLog={() => {
+          stopAutoSail()
+          setLogOpen(true)
+        }}
         showResumeBanner={showResumeBanner}
         onDismissBanner={() => setBannerDismissed(true)}
       />
@@ -515,6 +558,14 @@ export default function VoyagePage() {
         )}
         {posterOpen && (
           <LazyPosterModal open={posterOpen} onClose={() => setPosterOpen(false)} />
+        )}
+        {logOpen && (
+          <LazyLogModal
+            open={logOpen}
+            onClose={() => setLogOpen(false)}
+            messages={logMessages}
+            onUpdateMessages={setLogMessages}
+          />
         )}
       </Suspense>
     </div>
