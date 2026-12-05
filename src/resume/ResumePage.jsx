@@ -9,7 +9,7 @@ export default function ResumePage() {
 
   return (
     <div className="min-h-screen bg-[#CFE6E1] text-[#0C1A2B]">
-      {/* Top navigation bar — Midnight Brine anchor with >=44px tap targets */}
+      {/* Top navigation bar -Midnight Brine anchor with >=44px tap targets */}
       <header className="sticky top-0 z-20 bg-[#0C1A2B] text-[#E8F1EF] border-b border-[#1F6F78]/40 no-print">
         <div className="max-w-4xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -47,7 +47,7 @@ export default function ResumePage() {
             {owner.name}
           </h1>
           <p className="text-base sm:text-lg font-medium text-[#0C1A2B]">
-            {owner.role} — {owner.educationHeadline}
+            {owner.role} -{owner.educationHeadline}
           </p>
           <p className="text-base text-[#184F56]">{owner.location}</p>
 
@@ -125,7 +125,7 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* Projects — PolicyVault Nexus first with four-gate pipeline */}
+        {/* Projects -PolicyVault Nexus first with four-gate pipeline */}
         <section aria-labelledby="projects-heading" className="space-y-6 border-b border-[#0C1A2B]/15 pb-10">
           <h2 id="projects-heading" className="text-2xl sm:text-3xl font-display text-[#0C1A2B]">
             Selected Systems &amp; Projects
@@ -142,7 +142,7 @@ export default function ResumePage() {
                     {primaryProject.name}
                   </h3>
                   <p className="text-sm text-[#B6CBC6]">
-                    {primaryProject.domain} — {primaryProject.period}
+                    {primaryProject.domain} -{primaryProject.period}
                   </p>
                 </div>
                 <a
@@ -311,7 +311,7 @@ export default function ResumePage() {
                 </div>
                 <h3 className="text-lg font-display text-[#0C1A2B]">{edu.degree}</h3>
                 <p className="text-sm text-[#0C1A2B]/85">
-                  {edu.institution} — {edu.location}
+                  {edu.institution} -{edu.location}
                 </p>
               </div>
             ))}

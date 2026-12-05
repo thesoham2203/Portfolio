@@ -59,8 +59,7 @@
         { "at": 0.25, "line": "Then learn to ship one, on someone else's deadline." }
       ],
       "facts": [
-        "Model UN Delegate (Lok Sabha, UNSC, HESPECPOL at IIT Bombay), 2018 to 2024.",
-        "Diploma in Computer Engineering, Guru Gobind Singh Polytechnic, 2020 to 2023 — 87.14%.",
+        "Diploma in Computer Engineering, Guru Gobind Singh Polytechnic, 2020 to 2023 -87.14%.",
         "Backend Intern at Calibers Infotech, Jul to Sep 2022 (Onsite, Nashik): backend PHP modules, database integrations, and technical SEO."
       ],
       "projectIds": []
@@ -80,12 +79,12 @@
         { "at": 0.43, "line": "A few of these islands won prizes. Most taught more." }
       ],
       "facts": [
-        "B.Tech in Artificial Intelligence & Data Science (Hons. Cyber Security), K.K. Wagh Institute of Engineering Education and Research, 2023 to 2026 — CGPA 8.17.",
+        "B.Tech in Artificial Intelligence & Data Science (Hons. Cyber Security), K.K. Wagh Institute of Engineering Education and Research, 2023 to 2026 -CGPA 8.17.",
         "CSI KKWIEER Treasurer (2024 to 2025): managed ₹5L+ budgets across 12+ technical events, AI/ML workshops, and industry sponsorships.",
         "FOSS Club KKWIEER Marketing & Outreach Lead (2024 to 2025).",
         "Innov-ERA 2025 Head of Finance & Participant Affairs (KKWIEER).",
         "Backend & UI/UX Intern at Prime Academy, Mar to Aug 2025 (Hybrid, Nashik): cloud-hosted authentication, session handling, storage, and responsive UI/UX flows.",
-        "TechFiesta, PICT Pune — Runner-Up (2025). HackOverflow 3.0 — National Top 10 (2025, 700+ participants)."
+        "TechFiesta, PICT Pune -Runner-Up (2025). HackOverflow 3.0 -National Top 10 (2025, 700+ participants)."
       ],
       "projectIds": [
         "redact",
@@ -114,7 +113,7 @@
       ],
       "facts": [
         "PolicyVault Nexus (Jun to Oct 2025): real-time RBI-AA & DPDP-compliant zero-persistence data gateway.",
-        "Top 1% National, SURAKSHA Cyber Hackathon — Canara Bank (2025, 7,000+ competing teams; Cybersecurity & Fintech track).",
+        "Top 1% National, SURAKSHA Cyber Hackathon -Canara Bank (2025, 7,000+ competing teams; Cybersecurity & Fintech track).",
         "Registered Copyright, Diary No: SW-49957/2025-CO."
       ],
       "projectIds": ["policyvault"]
@@ -627,14 +626,14 @@
   "awards": [
     {
       "rank": "Top 1% National",
-      "title": "SURAKSHA Cyber Hackathon — Canara Bank",
+      "title": "SURAKSHA Cyber Hackathon -Canara Bank",
       "detail": "7,000+ teams · Cybersecurity & Fintech track",
       "year": "2025",
       "projectId": "policyvault"
     },
     {
       "rank": "Finalist",
-      "title": "Smart India Hackathon — Govt. of India (NTRO)",
+      "title": "Smart India Hackathon -Govt. of India (NTRO)",
       "detail": "PS-1678 · Automated multi-format PII redaction (RE-DACT)",
       "year": "2024",
       "projectId": "redact"
@@ -648,7 +647,7 @@
     },
     {
       "rank": "Runner-Up",
-      "title": "TechFiesta — PICT Pune",
+      "title": "TechFiesta -PICT Pune",
       "detail": "National-level engineering hackathon",
       "year": "2025",
       "projectId": null
@@ -662,7 +661,7 @@
     },
     {
       "rank": "2nd Prize",
-      "title": "PBL Competition — KKWIEER",
+      "title": "PBL Competition -KKWIEER",
       "detail": "200+ students · ANPR Edge Toll System",
       "year": "2024",
       "projectId": "anpr"

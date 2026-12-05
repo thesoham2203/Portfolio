@@ -69,7 +69,7 @@ const homeHtml = baseHtml.replace('</head>', `  ${jsonLdScript}\n</head>`)
 fs.writeFileSync(path.join(distDir, 'index.html'), homeHtml, 'utf8')
 
 // 6. Emit dist/resume/index.html
-const resumeTitle = `${story.owner.name} — Resume | Software, AI & Backend Engineer`
+const resumeTitle = `${story.owner.name} -Resume | Software, AI & Backend Engineer`
 const resumeDesc = `${story.owner.role}. ${story.owner.educationHeadline}. ${story.owner.tagline}`
 const safeDesc = resumeDesc.replace(/"/g, '&quot;')
 

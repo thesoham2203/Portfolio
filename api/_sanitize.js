@@ -9,6 +9,7 @@ const BLOCKLIST_RE =
 
 export const DEFAULT_NAME = 'Wayfarer'
 export const DEFAULT_DREAM = 'To build something worth trusting'
+export const VALID_EDITIONS = ['glass', 'dawn', 'night']
 
 const TITLES = [
   'Cartographer',
@@ -28,6 +29,10 @@ const TITLES = [
 const MIN_BOUNTY = 50000
 const MAX_BOUNTY = 1249000
 const OWNER_BOUNTY = 1250000
+
+export function sanitizeEdition(raw) {
+  return VALID_EDITIONS.includes(raw) ? raw : 'glass'
+}
 
 export function sanitizePosterText(raw, maxLen, fallback) {
   if (typeof raw !== 'string') return fallback
@@ -71,17 +76,23 @@ export function decodePosterCode(code) {
     }
     return {
       name: sanitizePosterText(parsed.n, 24, DEFAULT_NAME),
-      dream: sanitizePosterText(parsed.d, 40, DEFAULT_DREAM)
+      dream: sanitizePosterText(parsed.d, 40, DEFAULT_DREAM),
+      edition: sanitizeEdition(parsed.t)
     }
   } catch {
     return null
   }
 }
 
-export function encodePosterCode(name, dream) {
+export function encodePosterCode(name, dream, edition = 'glass') {
   const safeName = sanitizePosterText(name, 24, DEFAULT_NAME)
   const safeDream = sanitizePosterText(dream, 40, DEFAULT_DREAM)
-  const json = JSON.stringify({ n: safeName, d: safeDream, v: 1 })
+  const safeEdition = sanitizeEdition(edition)
+  const payload =
+    safeEdition === 'glass'
+      ? { n: safeName, d: safeDream, v: 1 }
+      : { n: safeName, d: safeDream, t: safeEdition, v: 1 }
+  const json = JSON.stringify(payload)
   const bytes = new TextEncoder().encode(json)
   let binary = ''
   for (let i = 0; i < bytes.length; i += 1) {
@@ -113,13 +124,16 @@ export function computeTraits(name, dream) {
   const seed = `${String(name).toLowerCase()}|${String(dream).toLowerCase()}`
   const h1 = fnv1a(seed)
   const h2 = fnv1a(`title:${seed}`)
+  const h3 = fnv1a(`serial:${seed}`)
   const title = TITLES[h2 % TITLES.length]
   const rawRange = Math.max(1000, MAX_BOUNTY - MIN_BOUNTY)
   const stepped = Math.round((MIN_BOUNTY + (h1 % rawRange)) / 1000) * 1000
   const bounty = Math.min(stepped, OWNER_BOUNTY - 1000, MAX_BOUNTY)
+  const serial = `TL-${String(1000 + (h3 % 9000))}`
   return {
     title,
     bounty,
+    serial,
     formattedBounty: `B ${bounty.toLocaleString('en-US')}`,
     formattedBountyDisplay: `฿${bounty.toLocaleString('en-IN')}`
   }

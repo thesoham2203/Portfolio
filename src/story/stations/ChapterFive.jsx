@@ -14,7 +14,10 @@ export default function ChapterFive({ chapter, status, onOpenPosterGenerator }) 
           subtitle="Harbour Master"
           dream={thesis}
           bountyText={`฿${owner.ownerBounty.toLocaleString('en-IN')}`}
+          serial="TL-49957"
+          edition="glass"
           photoSrc={owner.photo}
+          photoStyle="archival"
         />
       </div>
 

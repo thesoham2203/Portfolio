@@ -1,4 +1,4 @@
-# Design System — The Long Take
+# Design System -The Long Take
 
 > **Rule:** One Piece is the world. God of War is the camera.
 

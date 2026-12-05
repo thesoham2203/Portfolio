@@ -1,4 +1,4 @@
-# Soham Penshanwar — The Long Take
+# Soham Penshanwar -The Long Take
 
 Personal portfolio of **Soham Penshanwar**, rebuilt as a continuous, scroll-driven maritime story (**The Long Take**) paired with a static, prerendered `/resume` view.
 
@@ -10,9 +10,9 @@ Personal portfolio of **Soham Penshanwar**, rebuilt as a continuous, scroll-driv
 - **Framework:** React 19 + Vite 7 + Tailwind CSS
 - **Single Source of Truth:** [`src/data/story.json`](src/data/story.json) validated by [`src/data/storySchema.js`](src/data/storySchema.js) feeds both `/` and `/resume`.
 - **Routes:**
-  - `/` — *The Long Take* continuous voyage (Prologue + Chapters 1–5)
-  - `/resume` — Prerendered static resume (`dist/resume.html` & `dist/resume/index.html`) readable with JavaScript disabled, with `Person` JSON-LD
-  - `/p/:code` & `/api/og` — Wanted-poster share cards with Open Graph previews (Phase 4)
+  - `/` -*The Long Take* continuous voyage (Prologue + Chapters 1–5)
+  - `/resume` -Prerendered static resume (`dist/resume.html` & `dist/resume/index.html`) readable with JavaScript disabled, with `Person` JSON-LD
+  - `/p/:code` & `/api/og` -Wanted-poster share cards with Open Graph previews (Phase 4)
 - **Privacy by Design:** Zero cookies, zero analytics packages, zero third-party font or image CDNs. All fonts (`Gloock`, `Hanken Grotesk Variable`, `JetBrains Mono`) are self-hosted via `@fontsource`.
 
 ## Commands

@@ -9,6 +9,11 @@ const BLOCKLIST_RE =
 
 export const DEFAULT_POSTER_NAME = 'Wayfarer'
 export const DEFAULT_POSTER_DREAM = 'To build something worth trusting'
+export const VALID_EDITIONS = ['glass', 'dawn', 'night']
+
+export function sanitizeEdition(raw) {
+  return VALID_EDITIONS.includes(raw) ? raw : 'glass'
+}
 
 export function sanitizePosterText(raw, maxLen, fallback) {
   if (typeof raw !== 'string') return fallback
@@ -31,16 +36,18 @@ export function sanitizePosterText(raw, maxLen, fallback) {
   return capped
 }
 
-export function sanitizePosterPayload(rawName, rawDream) {
+export function sanitizePosterPayload(rawName, rawDream, rawEdition = 'glass') {
   return {
     name: sanitizePosterText(rawName, 24, DEFAULT_POSTER_NAME),
-    dream: sanitizePosterText(rawDream, 40, DEFAULT_POSTER_DREAM)
+    dream: sanitizePosterText(rawDream, 40, DEFAULT_POSTER_DREAM),
+    edition: sanitizeEdition(rawEdition)
   }
 }
 
-export function encodePosterCode(rawName, rawDream) {
-  const { name, dream } = sanitizePosterPayload(rawName, rawDream)
-  const json = JSON.stringify({ n: name, d: dream, v: 1 })
+export function encodePosterCode(rawName, rawDream, rawEdition = 'glass') {
+  const { name, dream, edition } = sanitizePosterPayload(rawName, rawDream, rawEdition)
+  const payload = edition === 'glass' ? { n: name, d: dream, v: 1 } : { n: name, d: dream, t: edition, v: 1 }
+  const json = JSON.stringify(payload)
   const bytes = new TextEncoder().encode(json)
   let binary = ''
   for (let i = 0; i < bytes.length; i += 1) {
@@ -70,7 +77,7 @@ export function decodePosterCode(code) {
     if (parsed.v !== 1 || typeof parsed.n !== 'string' || typeof parsed.d !== 'string') {
       return null
     }
-    return sanitizePosterPayload(parsed.n, parsed.d)
+    return sanitizePosterPayload(parsed.n, parsed.d, parsed.t)
   } catch {
     return null
   }
@@ -93,7 +100,7 @@ export function extractSafeInitials(text) {
     .trim()
     .split(/\s+/)
     .filter(Boolean)
-  if (asciiWords.length === 0) return 'SP'
+  if (asciiWords.length === 0) return 'WF'
   if (asciiWords.length === 1) return asciiWords[0].slice(0, 2).toUpperCase()
   return (asciiWords[0][0] + asciiWords[1][0]).toUpperCase()
 }

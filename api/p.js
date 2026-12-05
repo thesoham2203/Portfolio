@@ -18,7 +18,8 @@ export default async function handler(request) {
 
   const name = decoded ? decoded.name : DEFAULT_NAME
   const dream = decoded ? decoded.dream : DEFAULT_DREAM
-  const safeCode = encodePosterCode(name, dream)
+  const edition = decoded ? decoded.edition : 'glass'
+  const safeCode = encodePosterCode(name, dream, edition)
   const traits = computeTraits(name, dream)
 
   const origin = `${url.protocol}//${url.host}`
@@ -27,7 +28,7 @@ export default async function handler(request) {
   const pageUrl = `${origin}/p/${safeCode}`
 
   const title = `${name} is wanted. For: ${dream}`
-  const description = `${traits.title} · ${traits.formattedBountyDisplay} · The Long Take — Soham Penshanwar`
+  const description = `${traits.title} · ${traits.formattedBountyDisplay} · The Long Take -Soham Penshanwar`
 
   const safeTitle = escapeHtml(title)
   const safeDesc = escapeHtml(description)

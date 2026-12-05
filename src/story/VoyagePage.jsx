@@ -50,12 +50,14 @@ export default function VoyagePage() {
 
   const trackRef = useRef(null)
   const stageRef = useRef(null)
+  const sailRafRef = useRef(0)
 
   const [reducedMotion, setReducedMotion] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })
   const [bannerDismissed, setBannerDismissed] = useState(false)
+  const [autoSailing, setAutoSailing] = useState(false)
   const [activeStation, setActiveStation] = useState(0)
   const [passedGates, setPassedGates] = useState(0)
   const [activeSubtitle, setActiveSubtitle] = useState(story.chapters[0].narration[0].line)
@@ -120,8 +122,93 @@ export default function VoyagePage() {
     return () => ctx.revert()
   }, [reducedMotion])
 
+  const stopAutoSail = useCallback(() => {
+    if (sailRafRef.current) {
+      cancelAnimationFrame(sailRafRef.current)
+      sailRafRef.current = 0
+    }
+    setAutoSailing(false)
+  }, [])
+
+  const startAutoSail = useCallback(() => {
+    if (reducedMotion) {
+      const el = document.getElementById('station-the-harbour')
+      el?.scrollIntoView({ behavior: 'auto' })
+      setActiveStation(story.chapters.length - 1)
+      return
+    }
+    const track = trackRef.current
+    if (!track) return
+
+    if (sailRafRef.current) {
+      cancelAnimationFrame(sailRafRef.current)
+      sailRafRef.current = 0
+    }
+
+    const startY = window.scrollY
+    const fullDistance = Math.max(1, track.offsetHeight - window.innerHeight)
+    const maxY = track.offsetTop + fullDistance
+    const remaining = Math.max(0, maxY - startY)
+    if (remaining < 4) return
+
+    const durationMs = Math.max(4000, Math.round((remaining / fullDistance) * 24000))
+    const startTime = performance.now()
+    let expectedY = startY
+    setAutoSailing(true)
+
+    const tick = (now) => {
+      if (Math.abs(window.scrollY - expectedY) > 24) {
+        sailRafRef.current = 0
+        setAutoSailing(false)
+        return
+      }
+      const elapsed = now - startTime
+      const t = Math.min(1, elapsed / durationMs)
+      // Confident departure from dock with a calm decelerating arrival at the harbour
+      const eased = 1 - Math.pow(1 - t, 1.25)
+      expectedY = Math.round(startY + remaining * eased)
+      window.scrollTo({ top: expectedY, behavior: 'auto' })
+
+      if (t < 1) {
+        sailRafRef.current = requestAnimationFrame(tick)
+      } else {
+        sailRafRef.current = 0
+        setAutoSailing(false)
+      }
+    }
+
+    sailRafRef.current = requestAnimationFrame(tick)
+  }, [reducedMotion])
+
+  // Yield auto-sail immediately if the visitor scrolls or presses navigation keys
+  useEffect(() => {
+    if (!autoSailing) return undefined
+
+    const onInterrupt = (e) => {
+      if (e.type === 'keydown') {
+        const navKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Escape']
+        if (!navKeys.includes(e.key)) return
+      }
+      stopAutoSail()
+    }
+
+    window.addEventListener('wheel', onInterrupt, { passive: true })
+    window.addEventListener('touchstart', onInterrupt, { passive: true })
+    window.addEventListener('keydown', onInterrupt)
+    return () => {
+      window.removeEventListener('wheel', onInterrupt)
+      window.removeEventListener('touchstart', onInterrupt)
+      window.removeEventListener('keydown', onInterrupt)
+    }
+  }, [autoSailing, stopAutoSail])
+
+  useEffect(() => () => {
+    if (sailRafRef.current) cancelAnimationFrame(sailRafRef.current)
+  }, [])
+
   const jumpToStation = useCallback(
     (idx) => {
+      stopAutoSail()
       if (reducedMotion) {
         const el = document.getElementById(`station-${story.chapters[idx].id}`)
         el?.scrollIntoView({ behavior: 'auto' })
@@ -134,13 +221,14 @@ export default function VoyagePage() {
       const targetY = track.offsetTop + maxScroll * STATION_CENTERS[idx]
       window.scrollTo({ top: targetY, behavior: 'smooth' })
     },
-    [reducedMotion]
+    [reducedMotion, stopAutoSail]
   )
 
   const handleOpenProject = useCallback((project, tab = 'blueprint') => {
+    stopAutoSail()
     setModalProject(project)
     setModalTab(tab)
-  }, [])
+  }, [stopAutoSail])
 
   const policyVault = useMemo(
     () => story.projects.find((p) => p.id === 'policyvault') || story.projects[0],
@@ -152,7 +240,9 @@ export default function VoyagePage() {
       return (
         <Prologue
           status={status}
-          onSetSail={() => jumpToStation(1)}
+          onSetSail={startAutoSail}
+          autoSailing={autoSailing}
+          onStopAutoSail={stopAutoSail}
           receivedPoster={receivedPoster}
           reducedMotion={reducedMotion}
         />
@@ -194,7 +284,10 @@ export default function VoyagePage() {
       <ChapterFive
         chapter={ch}
         status={status}
-        onOpenPosterGenerator={() => setPosterOpen(true)}
+        onOpenPosterGenerator={() => {
+          stopAutoSail()
+          setPosterOpen(true)
+        }}
       />
     )
   }
@@ -207,6 +300,8 @@ export default function VoyagePage() {
           chapters={story.chapters}
           activeIndex={activeStation}
           onJumpToStation={jumpToStation}
+          autoSailing={autoSailing}
+          onStopAutoSail={stopAutoSail}
           showResumeBanner={showResumeBanner}
           onDismissBanner={() => setBannerDismissed(true)}
         />
@@ -260,6 +355,8 @@ export default function VoyagePage() {
         chapters={story.chapters}
         activeIndex={activeStation}
         onJumpToStation={jumpToStation}
+        autoSailing={autoSailing}
+        onStopAutoSail={stopAutoSail}
         showResumeBanner={showResumeBanner}
         onDismissBanner={() => setBannerDismissed(true)}
       />

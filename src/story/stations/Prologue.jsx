@@ -7,6 +7,8 @@ import StationCard, { RedactedText } from '../StationCard'
 export default function Prologue({
   status,
   onSetSail,
+  autoSailing = false,
+  onStopAutoSail,
   receivedPoster = null,
   reducedMotion = false
 }) {
@@ -28,7 +30,7 @@ export default function Prologue({
             {receivedPoster.name}, you&rsquo;ve been spotted.
           </p>
           <p className="text-xs sm:text-sm text-[#E8F1EF]/90">
-            {posterTraits.title} · {posterTraits.formattedBounty} · For: {receivedPoster.dream}
+            {posterTraits.title} · No. {posterTraits.serial} · {posterTraits.formattedBounty} · For: {receivedPoster.dream}
           </p>
         </div>
       )}
@@ -44,10 +46,10 @@ export default function Prologue({
       <div className={`flex flex-wrap gap-2.5 pt-1 ${reducedMotion ? '' : 'anim-actions'}`}>
         <button
           type="button"
-          onClick={onSetSail}
+          onClick={autoSailing ? onStopAutoSail : onSetSail}
           className="inline-flex items-center min-h-[44px] px-5 py-2 rounded-md bg-[#FFC24B] text-[#0C1A2B] text-sm font-semibold hover:bg-[#ffd073] transition-colors"
         >
-          Set sail
+          {autoSailing ? 'Pause sail' : 'Set sail'}
         </button>
 
         <Link

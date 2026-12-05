@@ -5,6 +5,8 @@ export default function Hud({
   chapters,
   activeIndex,
   onJumpToStation,
+  autoSailing = false,
+  onStopAutoSail,
   showResumeBanner,
   onDismissBanner
 }) {
@@ -69,14 +71,40 @@ export default function Hud({
           })}
         </nav>
 
-        {/* Always-visible recruiter escape hatch */}
-        <Link
-          to="/resume"
-          className="pointer-events-auto inline-flex items-center min-h-[44px] px-3 sm:px-4 py-2 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs sm:text-sm font-medium text-[#E8F1EF] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors shrink-0 whitespace-nowrap"
-        >
-          Resume view
-        </Link>
+        <div className="flex items-center gap-2 shrink-0">
+          {autoSailing && (
+            <button
+              type="button"
+              onClick={onStopAutoSail}
+              aria-label="Pause automatic sailing"
+              className="hidden sm:inline-flex pointer-events-auto items-center min-h-[44px] px-3.5 py-2 rounded-md bg-[#FFC24B] text-[#0C1A2B] text-xs sm:text-sm font-semibold hover:bg-[#ffd073] transition-colors"
+            >
+              Pause sail
+            </button>
+          )}
+
+          {/* Always-visible recruiter escape hatch */}
+          <Link
+            to="/resume"
+            className="pointer-events-auto inline-flex items-center min-h-[44px] px-3 sm:px-4 py-2 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs sm:text-sm font-medium text-[#E8F1EF] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors shrink-0 whitespace-nowrap"
+          >
+            Resume view
+          </Link>
+        </div>
       </header>
+
+      {autoSailing && (
+        <div className="sm:hidden max-w-6xl mx-auto px-2 pt-1.5 flex justify-end">
+          <button
+            type="button"
+            onClick={onStopAutoSail}
+            aria-label="Pause automatic sailing"
+            className="pointer-events-auto inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-md bg-[#FFC24B] text-[#0C1A2B] text-xs font-semibold shadow-lg"
+          >
+            Pause sail
+          </button>
+        </div>
+      )}
     </div>
   )
 }

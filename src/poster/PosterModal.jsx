@@ -1,38 +1,67 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import FocusModal from '../story/FocusModal'
 import WantedPoster from './WantedPoster'
-import { computePosterTraits } from './posterHash'
-import { posterizePhotoFile, renderPosterPngBlob } from './renderPosterPng'
+import { POSTER_EDITIONS, computePosterTraits } from './posterHash'
+import { processPhotoFile, renderPosterPngBlob } from './renderPosterPng'
 import { encodePosterCode, sanitizePosterPayload } from './sanitize'
+
+const DREAM_PRESETS = [
+  'Keep what matters safe',
+  'Ship systems people trust',
+  'Map uncharted backends',
+  'Build calm software'
+]
+
+const PHOTO_FINISHES = [
+  { id: 'duotone', label: 'Duotone' },
+  { id: 'engraving', label: 'Woodcut' },
+  { id: 'natural', label: 'Natural' }
+]
 
 export default function PosterModal({ open, onClose }) {
   const [rawName, setRawName] = useState('')
   const [rawDream, setRawDream] = useState('')
+  const [edition, setEdition] = useState('glass')
+  const [photoFile, setPhotoFile] = useState(null)
+  const [photoFinish, setPhotoFinish] = useState('duotone')
   const [posterizedPhoto, setPosterizedPhoto] = useState(null)
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
   const [statusMsg, setStatusMsg] = useState('')
 
   const sanitized = useMemo(
-    () => sanitizePosterPayload(rawName, rawDream),
-    [rawName, rawDream]
+    () => sanitizePosterPayload(rawName, rawDream, edition),
+    [rawName, rawDream, edition]
   )
   const traits = useMemo(
     () => computePosterTraits(sanitized.name, sanitized.dream),
     [sanitized.name, sanitized.dream]
   )
   const shareUrl = useMemo(() => {
-    const code = encodePosterCode(sanitized.name, sanitized.dream)
+    const code = encodePosterCode(sanitized.name, sanitized.dream, sanitized.edition)
     const origin =
       typeof window !== 'undefined' ? window.location.origin : 'https://thesoham2203.vercel.app'
     return `${origin}/p/${code}`
-  }, [sanitized.name, sanitized.dream])
+  }, [sanitized.name, sanitized.dream, sanitized.edition])
 
-  const handlePhotoChange = async (e) => {
+  useEffect(() => {
+    if (!photoFile) {
+      setPosterizedPhoto(null)
+      return undefined
+    }
+    let active = true
+    processPhotoFile(photoFile, photoFinish).then((url) => {
+      if (active && url) setPosterizedPhoto(url)
+    })
+    return () => {
+      active = false
+    }
+  }, [photoFile, photoFinish])
+
+  const handlePhotoChange = (e) => {
     const file = e.target.files?.[0]
     if (!file) return
-    const url = await posterizePhotoFile(file)
-    if (url) setPosterizedPhoto(url)
+    setPhotoFile(file)
   }
 
   const handleDownloadPng = async () => {
@@ -44,6 +73,8 @@ export default function PosterModal({ open, onClose }) {
         title: traits.title,
         dream: sanitized.dream,
         bountyText: traits.formattedBounty,
+        serial: traits.serial,
+        edition: sanitized.edition,
         posterizedDataUrl: posterizedPhoto
       })
       if (!blob) return
@@ -68,6 +99,8 @@ export default function PosterModal({ open, onClose }) {
         title: traits.title,
         dream: sanitized.dream,
         bountyText: traits.formattedBounty,
+        serial: traits.serial,
+        edition: sanitized.edition,
         posterizedDataUrl: posterizedPhoto
       })
       const file = blob ? new File([blob], 'wanted-poster.png', { type: 'image/png' }) : null
@@ -128,9 +161,12 @@ export default function PosterModal({ open, onClose }) {
       <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="poster-name" className="block text-sm font-medium text-[#E8F1EF]">
-              Name <span className="text-xs text-[#B6CBC6]">(max 24 characters)</span>
-            </label>
+            <div className="flex items-baseline justify-between text-sm">
+              <label htmlFor="poster-name" className="font-medium text-[#E8F1EF]">
+                Name
+              </label>
+              <span className="text-xs text-[#B6CBC6] tabular-nums">{rawName.length}/24</span>
+            </div>
             <input
               id="poster-name"
               type="text"
@@ -143,10 +179,12 @@ export default function PosterModal({ open, onClose }) {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="poster-dream" className="block text-sm font-medium text-[#E8F1EF]">
-              What you are building or chasing{' '}
-              <span className="text-xs text-[#B6CBC6]">(max 40 characters)</span>
-            </label>
+            <div className="flex items-baseline justify-between text-sm">
+              <label htmlFor="poster-dream" className="font-medium text-[#E8F1EF]">
+                What you are building or chasing
+              </label>
+              <span className="text-xs text-[#B6CBC6] tabular-nums">{rawDream.length}/40</span>
+            </div>
             <input
               id="poster-dream"
               type="text"
@@ -156,9 +194,51 @@ export default function PosterModal({ open, onClose }) {
               placeholder="To build something worth trusting"
               className="w-full min-h-[44px] rounded-md border border-[#E8F1EF]/25 bg-[#12243A] px-3.5 py-2 text-base text-[#E8F1EF] placeholder:text-[#B6CBC6]/60"
             />
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {DREAM_PRESETS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setRawDream(preset)}
+                  className="min-h-[44px] px-3 py-1.5 rounded border border-[#E8F1EF]/20 bg-[#12243A] text-xs text-[#CFE6E1] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors"
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
           </div>
 
+          {/* Paper Edition selector */}
           <div className="space-y-1.5">
+            <span className="block text-sm font-medium text-[#E8F1EF]">Paper edition</span>
+            <div className="grid grid-cols-3 gap-2">
+              {Object.values(POSTER_EDITIONS).map((ed) => {
+                const active = edition === ed.id
+                return (
+                  <button
+                    key={ed.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setEdition(ed.id)}
+                    className={`min-h-[44px] px-2.5 py-2 rounded-md border text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
+                      active
+                        ? 'border-[#FFC24B] bg-[#162C46] text-[#FFC24B]'
+                        : 'border-[#E8F1EF]/20 bg-[#12243A] text-[#E8F1EF]'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-3 h-3 rounded-full border border-[#E8F1EF]/40 shrink-0"
+                      style={{ backgroundColor: ed.paper }}
+                    />
+                    <span className="truncate">{ed.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-2">
             <label htmlFor="poster-photo" className="block text-sm font-medium text-[#E8F1EF]">
               Optional portrait{' '}
               <span className="text-xs text-[#B6CBC6]">(processed locally, never uploaded)</span>
@@ -171,16 +251,39 @@ export default function PosterModal({ open, onClose }) {
                 onChange={handlePhotoChange}
                 className="text-xs text-[#B6CBC6] file:mr-3 file:min-h-[44px] file:px-3 file:py-2 file:rounded-md file:border file:border-[#E8F1EF]/25 file:bg-[#12243A] file:text-[#E8F1EF] file:cursor-pointer"
               />
-              {posterizedPhoto && (
+              {photoFile && (
                 <button
                   type="button"
-                  onClick={() => setPosterizedPhoto(null)}
+                  onClick={() => {
+                    setPhotoFile(null)
+                    setPosterizedPhoto(null)
+                  }}
                   className="min-h-[44px] px-3 text-xs text-[#F6B38A] underline"
                 >
                   Clear photo
                 </button>
               )}
             </div>
+
+            {photoFile && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {PHOTO_FINISHES.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    aria-pressed={photoFinish === f.id}
+                    onClick={() => setPhotoFinish(f.id)}
+                    className={`min-h-[44px] px-3 py-1.5 rounded border text-xs font-medium ${
+                      photoFinish === f.id
+                        ? 'border-[#FFC24B] bg-[#162C46] text-[#FFC24B]'
+                        : 'border-[#E8F1EF]/20 bg-[#12243A] text-[#B6CBC6]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-2.5 pt-2">
@@ -227,6 +330,8 @@ export default function PosterModal({ open, onClose }) {
           subtitle={traits.title}
           dream={sanitized.dream}
           bountyText={traits.formattedBounty}
+          serial={traits.serial}
+          edition={sanitized.edition}
           posterizedDataUrl={posterizedPhoto}
         />
       </div>

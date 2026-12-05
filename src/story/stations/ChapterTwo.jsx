@@ -21,7 +21,7 @@ export default function ChapterTwo({ chapter, projects, status, onOpenProject })
 
       <div className="pt-2 space-y-2">
         <p className="text-xs font-semibold text-[#FFC24B]">
-          <RedactedText>Archipelago — tap an island to inspect</RedactedText>
+          <RedactedText>Archipelago -tap an island to inspect</RedactedText>
         </p>
         <div className="flex flex-wrap gap-2">
           {chapterProjects.map((proj) => (

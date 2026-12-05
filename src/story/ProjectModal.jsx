@@ -22,7 +22,7 @@ export default function ProjectModal({ project, initialTab = 'blueprint', onClos
           <p className="text-xs font-medium text-[#FFC24B]">{project.proofBadge}</p>
           <h3 className="text-xl sm:text-2xl font-display text-[#E8F1EF]">{project.name}</h3>
           <p className="text-xs text-[#B6CBC6]">
-            {project.domain} — {project.period}
+            {project.domain} -{project.period}
           </p>
         </div>
 
