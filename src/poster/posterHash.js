@@ -47,24 +47,15 @@ export const POSTER_EDITIONS = {
 
 export function computePosterTraits(name, dream) {
   const titles = story.poster.titles
-  const [minBounty, maxBounty] = story.poster.bountyRange
-  const ownerBounty = story.owner.ownerBounty
-
   const seed = `${String(name).toLowerCase()}|${String(dream).toLowerCase()}`
-  const h1 = fnv1a(seed)
   const h2 = fnv1a(`title:${seed}`)
   const h3 = fnv1a(`serial:${seed}`)
 
   const title = titles[h2 % titles.length]
-  const rawRange = Math.max(1000, maxBounty - minBounty)
-  const stepped = Math.round((minBounty + (h1 % rawRange)) / 1000) * 1000
-  const bounty = Math.min(stepped, ownerBounty - 1000, maxBounty)
   const serial = `TL-${String(1000 + (h3 % 9000))}`
 
   return {
     title,
-    bounty,
-    serial,
-    formattedBounty: `฿${bounty.toLocaleString('en-IN')}`
+    serial
   }
 }

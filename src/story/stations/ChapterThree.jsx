@@ -20,7 +20,6 @@ export default function ChapterThree({
 
   const gates = policyVault.flowSteps
   const activeGate = gates[selectedGate] || gates[0]
-  const pair = policyVault.tradeOffs[selectedGate % policyVault.tradeOffs.length]
 
   return (
     <StationCard
@@ -29,8 +28,8 @@ export default function ChapterThree({
       period={chapter.period}
       className="max-w-2xl"
     >
-      <ul className="space-y-1.5 text-xs sm:text-sm text-[#E8F1EF]/90">
-        {chapter.facts.map((fact) => (
+      <ul className="space-y-1 text-xs sm:text-sm text-[#E8F1EF]/90">
+        {chapter.facts.slice(0, 2).map((fact) => (
           <li key={fact}>
             <RedactedText>{fact}</RedactedText>
           </li>
@@ -66,26 +65,16 @@ export default function ChapterThree({
           })}
         </div>
 
-        <div className="rounded-lg border border-[#E8F1EF]/15 bg-[#12243A] p-3.5 space-y-2 text-xs sm:text-sm">
+        <div className="rounded-lg border border-[#E8F1EF]/15 bg-[#12243A] p-3 space-y-1 text-xs sm:text-sm">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-semibold text-[#E8F1EF]">
               {activeGate.step} · {activeGate.label}
             </span>
             <span className="text-xs text-[#FFC24B]">{activeGate.tech}</span>
           </div>
-          <p className="text-[#E8F1EF]/90">
+          <p className="line-clamp-2 text-[#E8F1EF]/90">
             <RedactedText>{activeGate.detail}</RedactedText>
           </p>
-          {pair && (
-            <div className="pt-2 border-t border-[#E8F1EF]/10 space-y-1 text-xs">
-              <p className="text-[#F6B38A]">
-                <RedactedText>Threat: {pair.threat}</RedactedText>
-              </p>
-              <p className="text-[#CFE6E1]">
-                <RedactedText>Countermeasure: {pair.countermeasure}</RedactedText>
-              </p>
-            </div>
-          )}
         </div>
       </div>
 

@@ -72,7 +72,6 @@ export default function PosterModal({ open, onClose }) {
         name: sanitized.name,
         title: traits.title,
         dream: sanitized.dream,
-        bountyText: traits.formattedBounty,
         serial: traits.serial,
         edition: sanitized.edition,
         posterizedDataUrl: posterizedPhoto
@@ -98,7 +97,6 @@ export default function PosterModal({ open, onClose }) {
         name: sanitized.name,
         title: traits.title,
         dream: sanitized.dream,
-        bountyText: traits.formattedBounty,
         serial: traits.serial,
         edition: sanitized.edition,
         posterizedDataUrl: posterizedPhoto
@@ -329,7 +327,6 @@ export default function PosterModal({ open, onClose }) {
           name={sanitized.name}
           subtitle={traits.title}
           dream={sanitized.dream}
-          bountyText={traits.formattedBounty}
           serial={traits.serial}
           edition={sanitized.edition}
           posterizedDataUrl={posterizedPhoto}

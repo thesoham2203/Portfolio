@@ -6,7 +6,6 @@ export default function WantedPoster({
   name,
   subtitle,
   dream,
-  bountyText,
   serial = 'TL-4995',
   edition = 'glass',
   photoSrc = null,
@@ -150,24 +149,16 @@ export default function WantedPoster({
           )}
         </div>
 
-        {/* Reward / Bounty Ledger */}
+        {/* Registry footer */}
         <div
-          className="pt-2.5 flex items-end justify-between gap-2"
+          className="pt-2.5 text-center"
           style={{ borderTop: `2px solid ${palette.border}` }}
         >
-          <div className="leading-tight">
-            <span className="block text-[10px] font-bold tracking-[0.16em] uppercase" style={{ color: palette.muted }}>
-              REWARD
-            </span>
-            <span className="block text-[10px]" style={{ color: palette.muted }}>
-              Nashik Harbour
-            </span>
-          </div>
           <span
-            className="text-xl sm:text-2xl font-display tabular-nums"
-            style={{ color: palette.ink }}
+            className="text-[10px] font-semibold tracking-[0.16em]"
+            style={{ color: palette.muted }}
           >
-            {bountyText}
+            Nashik Harbour · The Long Take
           </span>
         </div>
       </div>

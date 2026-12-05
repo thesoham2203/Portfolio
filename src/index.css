@@ -190,7 +190,8 @@ select:focus-visible,
 }
 
 .is-forgotten .redact-bar {
-  transform: scaleX(1);
+  transform: scaleX(0);
+  opacity: 0;
 }
 
 /* Chapter 3 Fortress Gates */

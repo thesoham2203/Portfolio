@@ -77,7 +77,6 @@ export async function renderPosterPngBlob({
   name,
   title,
   dream,
-  bountyText,
   serial = 'TL-4995',
   edition = 'glass',
   posterizedDataUrl
@@ -298,7 +297,7 @@ export async function renderPosterPngBlob({
     ctx.fillText(words.slice(mid).join(' '), W / 2, 1072)
   }
 
-  // Reward ledger footer
+  // Registry footer
   ctx.strokeStyle = pal.border
   ctx.lineWidth = 4
   ctx.beginPath()
@@ -307,16 +306,9 @@ export async function renderPosterPngBlob({
   ctx.stroke()
 
   ctx.fillStyle = pal.muted
-  ctx.textAlign = 'left'
-  ctx.font = '700 24px "Hanken Grotesk Variable", sans-serif'
-  ctx.fillText('REWARD', 118, 1192)
-  ctx.font = '500 22px "Hanken Grotesk Variable", sans-serif'
-  ctx.fillText('Nashik Harbour', 118, 1226)
-
-  ctx.fillStyle = pal.ink
-  ctx.textAlign = 'right'
-  ctx.font = '400 64px "Gloock", Georgia, serif'
-  ctx.fillText(bountyText, W - 118, 1216)
+  ctx.textAlign = 'center'
+  ctx.font = '700 22px "Hanken Grotesk Variable", sans-serif'
+  ctx.fillText('Nashik Harbour · The Long Take', W / 2, 1204)
 
   ctx.fillStyle = pal.muted
   ctx.textAlign = 'center'

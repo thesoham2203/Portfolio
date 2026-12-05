@@ -13,7 +13,6 @@ export default function ChapterFive({ chapter, status, onOpenPosterGenerator }) 
           name={owner.name}
           subtitle="Harbour Master"
           dream={thesis}
-          bountyText={`฿${owner.ownerBounty.toLocaleString('en-IN')}`}
           serial="TL-49957"
           edition="glass"
           photoSrc={owner.photo}
@@ -33,7 +32,7 @@ export default function ChapterFive({ chapter, status, onOpenPosterGenerator }) 
           </p>
 
           <p className="text-xs sm:text-sm text-[#B6CBC6]">
-            {owner.name} · {owner.role} · ฿{owner.ownerBounty.toLocaleString('en-IN')}
+            {owner.name} · {owner.role}
           </p>
 
           <div className="flex flex-wrap gap-2.5 pt-1">

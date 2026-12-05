@@ -11,8 +11,8 @@ export default function ChapterTwo({ chapter, projects, status, onOpenProject })
       period={chapter.period}
       className="max-w-2xl"
     >
-      <ul className="space-y-2 text-xs sm:text-sm text-[#E8F1EF]/90">
-        {chapter.facts.map((fact) => (
+      <ul className="space-y-1.5 text-xs sm:text-sm text-[#E8F1EF]/90">
+        {chapter.facts.slice(0, 3).map((fact) => (
           <li key={fact}>
             <RedactedText>{fact}</RedactedText>
           </li>
@@ -24,7 +24,7 @@ export default function ChapterTwo({ chapter, projects, status, onOpenProject })
           <RedactedText>Archipelago -tap an island to inspect</RedactedText>
         </p>
         <div className="flex flex-wrap gap-2">
-          {chapterProjects.map((proj) => (
+          {chapterProjects.slice(0, 4).map((proj) => (
             <button
               key={proj.id}
               type="button"

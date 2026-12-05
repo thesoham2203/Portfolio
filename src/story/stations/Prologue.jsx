@@ -30,18 +30,31 @@ export default function Prologue({
             {receivedPoster.name}, you&rsquo;ve been spotted.
           </p>
           <p className="text-xs sm:text-sm text-[#E8F1EF]/90">
-            {posterTraits.title} · No. {posterTraits.serial} · {posterTraits.formattedBounty} · For: {receivedPoster.dream}
+            {posterTraits.title} · No. {posterTraits.serial} · For: {receivedPoster.dream}
           </p>
         </div>
       )}
 
-      <p className={reducedMotion ? '' : 'anim-title'}>
+      <p className={`text-sm sm:text-base font-semibold text-[#FFC24B] ${reducedMotion ? '' : 'anim-title'}`}>
         <RedactedText>{owner.roleLine}</RedactedText>
       </p>
 
       <p className={`text-[#B6CBC6] ${reducedMotion ? '' : 'anim-title'}`}>
         <RedactedText>{thesis}</RedactedText>
       </p>
+
+      {owner.primaryProofs?.length > 0 && (
+        <div className={`grid grid-cols-1 sm:grid-cols-3 gap-2 ${reducedMotion ? '' : 'anim-title'}`}>
+          {owner.primaryProofs.map((proof) => (
+            <div
+              key={proof}
+              className="rounded-md border border-[#E8F1EF]/15 bg-[#12243A]/90 px-3 py-2 text-xs sm:text-[13px] leading-snug text-[#E8F1EF]"
+            >
+              {proof}
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className={`flex flex-wrap gap-2.5 pt-1 ${reducedMotion ? '' : 'anim-actions'}`}>
         <button

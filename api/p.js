@@ -28,7 +28,7 @@ export default async function handler(request) {
   const pageUrl = `${origin}/p/${safeCode}`
 
   const title = `${name} is wanted. For: ${dream}`
-  const description = `${traits.title} · ${traits.formattedBountyDisplay} · The Long Take -Soham Penshanwar`
+  const description = `${traits.title} · The Long Take -Soham Penshanwar`
 
   const safeTitle = escapeHtml(title)
   const safeDesc = escapeHtml(description)

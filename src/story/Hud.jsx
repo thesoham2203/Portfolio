@@ -40,10 +40,20 @@ export default function Hud({
       )}
 
       <header className="max-w-6xl mx-auto px-2 sm:px-6 pt-3 flex items-center justify-between gap-1.5 sm:gap-3">
+        <Link
+          to="/"
+          aria-label="Soham Penshanwar portfolio home"
+          className="pointer-events-auto hidden sm:flex items-center gap-2 shrink-0 rounded-md pr-2"
+        >
+          <span className="leading-tight border-l-2 border-[#FFC24B] pl-3">
+            <span className="block text-sm font-semibold text-[#E8F1EF]">Soham Penshanwar</span>
+            <span className="block text-[11px] text-[#B6CBC6]">Software & AI Engineer</span>
+          </span>
+        </Link>
         {/* 6 keyboard-focusable station ticks */}
         <nav
           aria-label="Voyage chapters"
-          className="pointer-events-auto inline-flex items-center rounded-full bg-[#0C1A2B]/95 border border-[#E8F1EF]/20 px-0.5 sm:px-2 py-0.5 backdrop-blur-sm"
+          className="pointer-events-auto inline-flex items-center rounded-full bg-[#0C1A2B]/95 border border-[#E8F1EF]/20 px-0.5 sm:px-1.5 py-0.5 backdrop-blur-sm"
         >
           {chapters.map((ch, idx) => {
             const active = idx === activeIndex
@@ -55,19 +65,26 @@ export default function Hud({
                 onClick={() => onJumpToStation(idx)}
                 aria-label={`Jump to ${ch.title} (${ch.period})`}
                 aria-current={active ? 'step' : undefined}
-                className="group relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full"
+                className={`group relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full transition-colors ${
+                  active ? 'sm:px-3 bg-[#FFC24B]/10' : 'sm:px-1.5'
+                }`}
               >
                 <span
                   className={`block rounded-full transition-transform ${
                     active
-                      ? 'w-3 h-3 bg-[#FFC24B] scale-110'
+                      ? 'w-2.5 h-2.5 bg-[#FFC24B] scale-110'
                       : passed
                         ? 'w-2 h-2 bg-[#E8F1EF]/40 group-hover:bg-[#E8F1EF]/80'
                         : 'w-2 h-2 bg-[#E8F1EF]/70 group-hover:bg-[#FFC24B]'
                   }`}
                 />
+                {active && (
+                  <span className="hidden sm:inline ml-2 text-xs font-semibold text-[#FFC24B]">
+                    {ch.navLabel}
+                  </span>
+                )}
                 <span className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity absolute top-full mt-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-[#0C1A2B] border border-[#E8F1EF]/25 px-2.5 py-1 text-xs font-medium text-[#E8F1EF] shadow-lg">
-                  {ch.title}
+                  {ch.navLabel || ch.title}
                 </span>
               </button>
             )

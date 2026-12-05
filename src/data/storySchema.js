@@ -9,7 +9,7 @@ export function validateStoryData(data) {
     return ['Root story object is missing.']
   }
 
-  const requiredOwner = ['name', 'role', 'email', 'cvUrl', 'links', 'ownerBounty']
+  const requiredOwner = ['name', 'role', 'email', 'cvUrl', 'links']
   for (const field of requiredOwner) {
     if (data.owner?.[field] === undefined || data.owner?.[field] === '') {
       errors.push(`owner.${field} is required.`)
@@ -72,11 +72,6 @@ export function validateStoryData(data) {
 
   if (!Array.isArray(data.poster?.titles) || data.poster.titles.length !== 12) {
     errors.push('poster.titles must have 12 titles.')
-  }
-
-  const [minB, maxB] = data.poster?.bountyRange || []
-  if (typeof minB !== 'number' || typeof maxB !== 'number' || maxB >= data.owner?.ownerBounty) {
-    errors.push('poster.bountyRange must stay strictly below owner.ownerBounty.')
   }
 
   return errors

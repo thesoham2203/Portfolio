@@ -21,7 +21,7 @@ export default function StationCard({
   return (
     <article
       aria-label={`${title}, ${period}`}
-      className={`pointer-events-auto rounded-xl bg-[#0C1A2B]/95 border border-[#E8F1EF]/20 text-[#E8F1EF] p-4 sm:p-5 shadow-2xl transition-opacity duration-300 max-h-[37svh] sm:max-h-[74svh] overflow-y-auto ${
+      className={`pointer-events-auto rounded-xl bg-[#0C1A2B]/95 border border-[#E8F1EF]/20 text-[#E8F1EF] p-4 sm:p-5 shadow-2xl transition-opacity duration-300 max-h-[38svh] overflow-y-auto sm:max-h-[74svh] ${
         isPassed ? 'is-forgotten opacity-75' : 'opacity-100'
       } ${className}`}
     >

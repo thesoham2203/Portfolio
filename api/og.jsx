@@ -250,28 +250,6 @@ export default async function handler(request) {
                       Nashik Harbour · The Long Take
                     </span>
                   </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                      fontFamily: 'Gloock',
-                      fontSize: '52px',
-                      color: pal.ink
-                    }}
-                  >
-                    <svg width="34" height="44" viewBox="0 0 34 44">
-                      <line x1="12" y1="2" x2="12" y2="42" stroke={pal.ink} strokeWidth="3.5" />
-                      <line x1="20" y1="2" x2="20" y2="42" stroke={pal.ink} strokeWidth="3.5" />
-                      <path
-                        d="M7 8 H20 C26 8 29 11 29 15 C29 19 26 21 21 22 C27 22.5 30 26 30 30 C30 35 26 37 20 37 H7 Z"
-                        fill="none"
-                        stroke={pal.ink}
-                        strokeWidth="3.5"
-                      />
-                    </svg>
-                    <span>{traits.bounty.toLocaleString('en-US')}</span>
-                  </div>
                 </div>
               </div>
             </div>

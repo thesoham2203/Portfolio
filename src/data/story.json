@@ -7,13 +7,17 @@
     "educationHeadline": "B.Tech AI & Data Science (Hons. Cyber Security)",
     "availability": "Open to Full-Time Software, AI & Backend Engineering Roles",
     "roleLine": "Open to full-time software, AI and backend engineering roles.",
+    "primaryProofs": [
+      "Technology & Operations Lead at AARESS Enterprises",
+      "Top 1% at SURAKSHA Cyber Hackathon",
+      "Open to full-time software, AI and backend roles"
+    ],
     "tagline": "I build privacy-first AI systems, compliance-grade financial backends, and reliable full-stack tools, from zero-persistence RBI-AA data gateways and evidence-verified incident analyzers to edge computer vision.",
     "location": "Nashik, Maharashtra, India",
     "email": "sohampilot0@gmail.com",
     "cvUrl": "/Soham_CV.pdf",
     "photo": "/Profesional%20photo.jpg",
     "publicReposCount": 31,
-    "ownerBounty": 1250000,
     "links": {
       "resume": "/Soham_CV.pdf",
       "email": "mailto:sohampilot0@gmail.com",
@@ -26,6 +30,7 @@
     {
       "id": "prologue",
       "title": "Prologue",
+      "navLabel": "Start",
       "subtitle": "Night",
       "period": "Before sunrise",
       "sky": "night",
@@ -47,6 +52,7 @@
     {
       "id": "first-light",
       "title": "First light",
+      "navLabel": "Foundation",
       "subtitle": "Foundations",
       "period": "2018 to 2023",
       "sky": "dawn",
@@ -67,6 +73,7 @@
     {
       "id": "the-crew",
       "title": "The crew",
+      "navLabel": "Leadership",
       "subtitle": "Archipelago",
       "period": "2023 to 2025",
       "sky": "day",
@@ -99,6 +106,7 @@
     {
       "id": "the-fortress",
       "title": "The fortress",
+      "navLabel": "PolicyVault",
       "subtitle": "PolicyVault Nexus",
       "period": "Jun to Oct 2025",
       "sky": "storm",
@@ -121,6 +129,7 @@
     {
       "id": "the-working-sea",
       "title": "The working sea",
+      "navLabel": "Production",
       "subtitle": "Production",
       "period": "2026",
       "sky": "golden",
@@ -141,6 +150,7 @@
     {
       "id": "the-harbour",
       "title": "The harbour",
+      "navLabel": "Contact",
       "subtitle": "Night",
       "period": "Now",
       "sky": "night2",
@@ -725,7 +735,6 @@
       "Chartmaker",
       "Deckhand",
       "Wayfinder"
-    ],
-    "bountyRange": [50000, 1249000]
+    ]
   }
 }

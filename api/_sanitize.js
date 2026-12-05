@@ -26,9 +26,6 @@ const TITLES = [
   'Wayfinder'
 ]
 
-const MIN_BOUNTY = 50000
-const MAX_BOUNTY = 1249000
-const OWNER_BOUNTY = 1250000
 
 export function sanitizeEdition(raw) {
   return VALID_EDITIONS.includes(raw) ? raw : 'glass'
@@ -122,20 +119,13 @@ function fnv1a(str) {
 
 export function computeTraits(name, dream) {
   const seed = `${String(name).toLowerCase()}|${String(dream).toLowerCase()}`
-  const h1 = fnv1a(seed)
   const h2 = fnv1a(`title:${seed}`)
   const h3 = fnv1a(`serial:${seed}`)
   const title = TITLES[h2 % TITLES.length]
-  const rawRange = Math.max(1000, MAX_BOUNTY - MIN_BOUNTY)
-  const stepped = Math.round((MIN_BOUNTY + (h1 % rawRange)) / 1000) * 1000
-  const bounty = Math.min(stepped, OWNER_BOUNTY - 1000, MAX_BOUNTY)
   const serial = `TL-${String(1000 + (h3 % 9000))}`
   return {
     title,
-    bounty,
-    serial,
-    formattedBounty: `B ${bounty.toLocaleString('en-US')}`,
-    formattedBountyDisplay: `฿${bounty.toLocaleString('en-IN')}`
+    serial
   }
 }
 

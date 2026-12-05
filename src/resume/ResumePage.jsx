@@ -12,12 +12,20 @@ export default function ResumePage() {
       {/* Top navigation bar -Midnight Brine anchor with >=44px tap targets */}
       <header className="sticky top-0 z-20 bg-[#0C1A2B] text-[#E8F1EF] border-b border-[#1F6F78]/40 no-print">
         <div className="max-w-4xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-          <Link
-            to="/"
-            className="inline-flex items-center min-h-[44px] px-3 py-2 rounded-md text-sm font-medium text-[#E8F1EF] hover:text-[#FFC24B] transition-colors"
-          >
-            Return to voyage
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              className="inline-flex items-center min-h-[44px] border-l-2 border-[#FFC24B] pl-3 text-sm font-semibold text-[#E8F1EF]"
+              aria-label="Return to voyage"
+            >
+              Soham / Voyage
+            </Link>
+            <nav aria-label="Resume sections" className="hidden sm:flex items-center gap-1">
+              <a href="#experience-heading" className="min-h-[44px] inline-flex items-center px-3 text-sm text-[#B6CBC6] hover:text-[#FFC24B]">Experience</a>
+              <a href="#projects-heading" className="min-h-[44px] inline-flex items-center px-3 text-sm text-[#B6CBC6] hover:text-[#FFC24B]">Projects</a>
+              <a href="#skills-heading" className="min-h-[44px] inline-flex items-center px-3 text-sm text-[#B6CBC6] hover:text-[#FFC24B]">Skills</a>
+            </nav>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <a
@@ -43,13 +51,20 @@ export default function ResumePage() {
           <p className="text-sm font-semibold text-[#184F56]">
             {owner.availability}
           </p>
-          <h1 id="resume-heading" className="text-4xl sm:text-5xl font-display tracking-tight text-[#0C1A2B]">
-            {owner.name}
-          </h1>
-          <p className="text-base sm:text-lg font-medium text-[#0C1A2B]">
-            {owner.role} -{owner.educationHeadline}
-          </p>
-          <p className="text-base text-[#184F56]">{owner.location}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 items-end">
+            <div className="space-y-2">
+              <h1 id="resume-heading" className="text-4xl sm:text-5xl font-display tracking-tight text-[#0C1A2B]">
+                {owner.name}
+              </h1>
+              <p className="text-base sm:text-lg font-medium text-[#0C1A2B]">
+                {owner.role}
+              </p>
+              <p className="text-sm text-[#184F56]">{owner.educationHeadline} · {owner.location}</p>
+            </div>
+            <div className="rounded-lg border border-[#0C1A2B]/15 bg-[#E8F1EF] px-4 py-3 text-sm text-[#184F56] font-semibold sm:max-w-[18rem]">
+              Available for full-time software, AI and backend roles
+            </div>
+          </div>
 
           <blockquote className="measure border-l-4 border-[#184F56] pl-4 py-1 text-base sm:text-lg font-medium text-[#0C1A2B]">
             {thesis}
@@ -132,16 +147,16 @@ export default function ResumePage() {
           </h2>
 
           {primaryProject && (
-            <article className="rounded-lg bg-[#0C1A2B] text-[#E8F1EF] p-6 sm:p-7 space-y-5">
+            <article className="rounded-lg bg-[#E8F1EF] text-[#0C1A2B] border border-[#0C1A2B]/15 p-6 sm:p-7 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <p className="text-xs sm:text-sm font-semibold text-[#FFC24B]">
+                  <p className="text-xs sm:text-sm font-semibold text-[#184F56]">
                     {primaryProject.proofBadge}
                   </p>
-                  <h3 className="text-2xl font-display text-[#E8F1EF]">
+                  <h3 className="text-2xl font-display text-[#0C1A2B]">
                     {primaryProject.name}
                   </h3>
-                  <p className="text-sm text-[#B6CBC6]">
+                  <p className="text-sm text-[#184F56]">
                     {primaryProject.domain} -{primaryProject.period}
                   </p>
                 </div>
@@ -155,28 +170,28 @@ export default function ResumePage() {
                 </a>
               </div>
 
-              <p className="measure text-sm sm:text-base text-[#E8F1EF]/95">
+              <p className="measure text-sm sm:text-base text-[#0C1A2B]/95">
                 {primaryProject.summary}
               </p>
 
               {/* Four-gate pipeline (explicit sequence) */}
               <div className="space-y-2.5">
-                <h4 className="text-sm font-semibold text-[#FFC24B]">
+                <h4 className="text-sm font-semibold text-[#184F56]">
                   Four-Gate Zero-Persistence Pipeline
                 </h4>
                 <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {primaryProject.flowSteps.map((gate) => (
                     <li
                       key={gate.step}
-                      className="rounded-md border border-[#E8F1EF]/20 bg-[#12243A] p-3.5 space-y-1"
+                      className="rounded-md border border-[#0C1A2B]/15 bg-[#CFE6E1] p-3.5 space-y-1"
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#FFC24B]">
+                      <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#184F56]">
                         <span>Gate {gate.step}</span>
                         <span>{gate.endpoint}</span>
                       </div>
-                      <div className="text-base font-semibold text-[#E8F1EF]">{gate.label}</div>
-                      <div className="text-xs text-[#B6CBC6]">{gate.tech}</div>
-                      <p className="text-xs sm:text-sm text-[#E8F1EF]/90 pt-1">{gate.detail}</p>
+                      <div className="text-base font-semibold text-[#0C1A2B]">{gate.label}</div>
+                      <div className="text-xs text-[#184F56]">{gate.tech}</div>
+                      <p className="text-xs sm:text-sm text-[#0C1A2B]/90 pt-1">{gate.detail}</p>
                     </li>
                   ))}
                 </ol>
@@ -187,32 +202,32 @@ export default function ResumePage() {
                 {primaryProject.tradeOffs.map((pair, idx) => (
                   <div
                     key={idx}
-                    className="rounded-md border border-[#E8F1EF]/20 bg-[#12243A] p-3.5 space-y-2 text-xs sm:text-sm"
+                    className="rounded-md border border-[#0C1A2B]/15 bg-[#CFE6E1] p-3.5 space-y-2 text-xs sm:text-sm"
                   >
                     <div>
-                      <span className="font-semibold text-[#F6B38A]">Threat: </span>
-                      <span className="text-[#E8F1EF]/90">{pair.threat}</span>
+                      <span className="font-semibold text-[#7A3E1E]">Threat: </span>
+                      <span className="text-[#0C1A2B]/90">{pair.threat}</span>
                     </div>
                     <div>
-                      <span className="font-semibold text-[#CFE6E1]">Countermeasure: </span>
-                      <span className="text-[#E8F1EF]">{pair.countermeasure}</span>
+                      <span className="font-semibold text-[#184F56]">Countermeasure: </span>
+                      <span className="text-[#0C1A2B]">{pair.countermeasure}</span>
                     </div>
                   </div>
                 ))}
               </div>
 
               {primaryProject.securitySpec && (
-                <div className="text-xs sm:text-sm text-[#B6CBC6] space-y-1 border-t border-[#E8F1EF]/15 pt-3">
+                <div className="text-xs sm:text-sm text-[#184F56] space-y-1 border-t border-[#0C1A2B]/15 pt-3">
                   <p>
-                    <strong className="text-[#E8F1EF]">Controls:</strong> {primaryProject.securitySpec.controls}
+                    <strong className="text-[#0C1A2B]">Controls:</strong> {primaryProject.securitySpec.controls}
                   </p>
                   <p>
-                    <strong className="text-[#E8F1EF]">Auditability:</strong> {primaryProject.securitySpec.audit}
+                    <strong className="text-[#0C1A2B]">Auditability:</strong> {primaryProject.securitySpec.audit}
                   </p>
                 </div>
               )}
 
-              <p className="text-xs font-mono text-[#CFE6E1]">
+              <p className="text-xs font-mono text-[#184F56]">
                 Stack: {primaryProject.stack.join(' / ')}
               </p>
             </article>
