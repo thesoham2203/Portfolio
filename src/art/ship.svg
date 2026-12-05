@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" aria-hidden="true">
+  <!-- Main hull -->
+  <path d="M24 102 L156 102 L138 126 L38 126 Z" fill="#081320" />
+  <path d="M18 98 L164 98 L158 104 L22 104 Z" fill="#0F2136" />
+  <!-- Cabin -->
+  <rect x="56" y="86" width="38" height="12" rx="2" fill="#0B192B" />
+  <!-- Mast and spars -->
+  <rect x="86" y="14" width="4" height="86" fill="#081320" />
+  <rect x="88" y="82" width="48" height="3" fill="#081320" />
+  <line x1="154" y1="98" x2="170" y2="91" stroke="#081320" stroke-width="3" />
+  <!-- Paper-cut sails -->
+  <path d="M90 18 Q134 42 128 80 L90 80 Z" fill="#17314D" />
+  <path d="M84 26 Q52 48 58 78 L84 78 Z" fill="#12263D" />
+  <!-- Bow lantern -->
+  <line x1="158" y1="98" x2="158" y2="85" stroke="#081320" stroke-width="2.5" />
+  <circle cx="158" cy="83" r="4.5" fill="#FFC24B" />
+  <!-- Stern wake highlight -->
+  <rect x="26" y="128" width="42" height="2.5" rx="1.25" fill="#CFE6E1" opacity="0.22" />
+</svg>

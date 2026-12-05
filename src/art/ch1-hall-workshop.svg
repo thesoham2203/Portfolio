@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Far dawn hills -->
+  <path d="M0 365 Q210 315 440 355 Q680 385 940 330 Q1080 310 1200 338 L1200 520 L0 520 Z" fill="#1F2F52" />
+  <!-- Left Island: Debating Hall (Model UN) -->
+  <path d="M110 410 Q160 365 260 360 Q380 358 440 410 Z" fill="#13213B" />
+  <rect x="195" y="294" width="160" height="72" fill="#0F1B30" />
+  <!-- Classical dome & pediment -->
+  <path d="M235 294 Q275 245 315 294 Z" fill="#0F1B30" />
+  <polygon points="185,294 275,264 365,294" fill="#162642" />
+  <rect x="212" y="306" width="10" height="54" fill="#23375C" />
+  <rect x="242" y="306" width="10" height="54" fill="#23375C" />
+  <rect x="272" y="306" width="10" height="54" fill="#23375C" />
+  <rect x="302" y="306" width="10" height="54" fill="#23375C" />
+  <rect x="332" y="306" width="10" height="54" fill="#23375C" />
+  <!-- Right Island: Engineering Workshop (GGSP + Calibers) -->
+  <path d="M690 412 Q780 364 910 366 Q1020 370 1075 412 Z" fill="#13213B" />
+  <polygon points="755,368 755,314 825,282 895,314 895,368" fill="#0C1829" />
+  <rect x="900" y="328" width="90" height="40" fill="#0F1D31" />
+  <rect x="955" y="290" width="16" height="40" fill="#0C1829" />
+  <!-- Warm workshop windows -->
+  <rect x="782" y="326" width="22" height="24" rx="2" fill="#FFC24B" opacity="0.88" />
+  <rect x="842" y="326" width="22" height="24" rx="2" fill="#FFC24B" opacity="0.72" />
+  <rect x="920" y="338" width="18" height="16" rx="1.5" fill="#FFC24B" opacity="0.75" />
+  <!-- Near swell -->
+  <path d="M0 406 Q200 392 400 408 T800 404 T1200 408 L1200 520 L0 520 Z" fill="#122B3B" />
+</svg>

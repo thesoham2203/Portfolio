@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Far golden headland -->
+  <path d="M0 364 Q240 318 490 356 Q770 388 1040 330 L1200 344 L1200 520 L0 520 Z" fill="#4A3D4C" />
+  <!-- Harbour Town Warehouses & Workshops -->
+  <rect x="160" y="326" width="120" height="84" fill="#1E2538" />
+  <polygon points="150,326 220,284 290,326" fill="#181F30" />
+  <rect x="300" y="294" width="145" height="116" fill="#171E2E" />
+  <rect x="465" y="336" width="110" height="74" fill="#1E2538" />
+  <polygon points="455,336 520,300 585,336" fill="#181F30" />
+  <!-- Dockside Crane -->
+  <rect x="645" y="256" width="10" height="154" fill="#111827" />
+  <line x1="650" y1="262" x2="735" y2="238" stroke="#111827" stroke-width="7" />
+  <line x1="726" y1="242" x2="726" y2="310" stroke="#111827" stroke-width="2.5" />
+  <!-- More town roofs -->
+  <rect x="760" y="316" width="150" height="94" fill="#171E2E" />
+  <polygon points="750,316 835,274 920,316" fill="#111827" />
+  <rect x="930" y="338" width="110" height="72" fill="#1E2538" />
+  <!-- Warm golden workshop windows -->
+  <rect x="184" y="348" width="22" height="22" rx="2" fill="#FFC24B" />
+  <rect x="228" y="348" width="22" height="22" rx="2" fill="#FFC24B" opacity="0.82" />
+  <rect x="330" y="320" width="20" height="24" rx="2" fill="#FFC24B" />
+  <rect x="368" y="320" width="20" height="24" rx="2" fill="#FFC24B" opacity="0.7" />
+  <rect x="406" y="320" width="20" height="24" rx="2" fill="#FFC24B" />
+  <rect x="492" y="354" width="18" height="18" rx="2" fill="#FFC24B" />
+  <rect x="790" y="338" width="24" height="22" rx="2" fill="#FFC24B" />
+  <rect x="844" y="338" width="24" height="22" rx="2" fill="#FFC24B" opacity="0.8" />
+  <rect x="962" y="354" width="20" height="18" rx="2" fill="#FFC24B" />
+  <!-- Golden sea -->
+  <path d="M0 404 Q220 390 440 404 T880 402 T1200 404 L1200 520 L0 520 Z" fill="#15464E" />
+</svg>

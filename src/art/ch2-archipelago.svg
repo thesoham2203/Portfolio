@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Distant archipelago ridge -->
+  <path d="M0 372 Q150 342 320 366 Q510 388 700 348 Q910 318 1200 356 L1200 520 L0 520 Z" fill="#2A6D75" />
+  <!-- 7 Archipelago Islands -->
+  <!-- Island 1: RE-DACT -->
+  <path d="M60 404 L110 342 L152 356 L186 404 Z" fill="#144952" />
+  <rect x="118" y="328" width="8" height="16" fill="#0C1A2B" />
+  <!-- Island 2: ANPR -->
+  <path d="M210 406 L252 330 L306 346 L342 406 Z" fill="#103C44" />
+  <rect x="268" y="318" width="14" height="14" fill="#0C1A2B" />
+  <circle cx="275" cy="325" r="3" fill="#FFC24B" />
+  <!-- Island 3: MeritMind -->
+  <path d="M370 408 L412 350 L465 344 L504 408 Z" fill="#17545E" />
+  <!-- Island 4: BioMesh -->
+  <path d="M525 408 L576 324 L622 338 L662 408 Z" fill="#103C44" />
+  <path d="M570 326 L588 302 L606 326 Z" fill="#0C1A2B" />
+  <!-- Island 5: Crowd Density -->
+  <path d="M685 406 L732 346 L788 352 L822 406 Z" fill="#144952" />
+  <!-- Island 6: Sanket -->
+  <path d="M842 406 L892 318 L948 340 L982 406 Z" fill="#0E343C" />
+  <rect x="908" y="304" width="6" height="22" fill="#0C1A2B" />
+  <circle cx="911" cy="304" r="3.5" fill="#FFC24B" />
+  <!-- Island 7: Caption & Resume Matcher -->
+  <path d="M1002 408 L1052 346 L1108 356 L1148 408 Z" fill="#17545E" />
+  <!-- Near Tidewater sea -->
+  <path d="M0 402 Q180 388 360 404 T720 400 T1080 404 L1200 400 L1200 520 L0 520 Z" fill="#185B63" />
+</svg>

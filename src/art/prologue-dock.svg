@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Far headland -->
+  <path d="M0 370 Q220 335 450 362 Q710 385 960 342 Q1090 324 1200 344 L1200 520 L0 520 Z" fill="#112338" />
+  <!-- Mid ridge -->
+  <path d="M0 398 Q280 384 560 402 Q830 412 1030 384 L1200 392 L1200 520 L0 520 Z" fill="#0D1C2E" />
+  <!-- Timber dock on right -->
+  <rect x="780" y="378" width="320" height="14" fill="#07111D" />
+  <rect x="815" y="392" width="14" height="72" fill="#07111D" />
+  <rect x="910" y="392" width="14" height="72" fill="#07111D" />
+  <rect x="1005" y="392" width="14" height="72" fill="#07111D" />
+  <rect x="1070" y="392" width="14" height="72" fill="#07111D" />
+  <!-- Mooring bollard -->
+  <rect x="845" y="366" width="10" height="12" rx="2" fill="#07111D" />
+  <!-- Lantern post -->
+  <rect x="798" y="308" width="6" height="70" fill="#07111D" />
+  <rect x="770" y="308" width="32" height="5" fill="#07111D" />
+  <circle cx="773" cy="321" r="8" fill="#FFC24B" />
+  <ellipse cx="773" cy="434" rx="56" ry="6" fill="#FFC24B" opacity="0.24" />
+  <!-- Near calm swell -->
+  <path d="M0 426 Q240 416 480 426 T960 425 T1200 426 L1200 520 L0 520 Z" fill="#091524" />
+</svg>
