@@ -13,7 +13,7 @@ Personal portfolio of **Soham Penshanwar**, rebuilt as a continuous, scroll-driv
   - `/` -*The Long Take* continuous voyage (Prologue + Chapters 1–5)
   - `/resume` -Prerendered static resume (`dist/resume.html` & `dist/resume/index.html`) readable with JavaScript disabled, with `Person` JSON-LD
   - `/p/:code` & `/api/og` — Wanted-poster share cards with Open Graph previews
-  - `/api/log` — "The Log" portfolio-grounded Q&A Edge function (Groq `llama-3.1-8b-instant`, optional `GROQ_API_KEY` env var) + procedural Web Audio ocean ambience (off by default)
+  - `/api/log` — “Portfolio Assistant” portfolio-grounded Q&A Edge function (Groq `openai/gpt-oss-20b` by default; override with `GROQ_MODEL`; requires `GROQ_API_KEY`) + procedural Web Audio ocean ambience (off by default)
 - **Privacy by Design:** Zero cookies, zero analytics packages, zero third-party font or image CDNs. All fonts (`Gloock`, `Hanken Grotesk Variable`, `JetBrains Mono`) are self-hosted via `@fontsource`.
 
 ## Commands

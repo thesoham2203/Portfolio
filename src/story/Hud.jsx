@@ -122,7 +122,7 @@ export default function Hud({
             onClick={onOpenLog}
             className="hidden sm:inline-flex pointer-events-auto items-center min-h-[44px] px-3.5 py-2 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs sm:text-sm font-medium text-[#E8F1EF] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors"
           >
-            The Log
+            Ask about Soham
           </button>
 
           {/* Always-visible recruiter escape hatch */}
@@ -171,7 +171,7 @@ export default function Hud({
           onClick={onOpenLog}
           className="pointer-events-auto inline-flex items-center min-h-[44px] px-3 py-1.5 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs font-medium text-[#E8F1EF]"
         >
-          The Log
+          Ask about Soham
         </button>
       </div>
     </div>

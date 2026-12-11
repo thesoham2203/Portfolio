@@ -45,7 +45,7 @@ export default function LogModal({
       if (!res.ok) {
         setErrorMsg(
           data.error ||
-            'The Log could not answer right now. Open /resume for the full portfolio.'
+            'The Portfolio Assistant could not answer right now. Open /resume for the full portfolio.'
         )
         return
       }
@@ -54,7 +54,7 @@ export default function LogModal({
         onUpdateMessages([...nextHistory, { role: 'assistant', content: data.reply.trim() }])
       }
     } catch {
-      setErrorMsg('Network error reaching The Log. Open /resume anytime.')
+      setErrorMsg('Network error reaching the Portfolio Assistant. Open /resume anytime.')
     } finally {
       setLoading(false)
     }
@@ -66,11 +66,11 @@ export default function LogModal({
   }
 
   return (
-    <FocusModal open={open} onClose={onClose} title="The Log — Portfolio Q&A">
+    <FocusModal open={open} onClose={onClose} title="Portfolio Assistant">
       <div className="sticky top-0 z-10 bg-[#0C1A2B] border-b border-[#E8F1EF]/15 px-5 py-4 flex items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-xl sm:text-2xl font-display text-[#E8F1EF]">The Log</h3>
+            <h3 className="text-xl sm:text-2xl font-display text-[#E8F1EF]">Portfolio Assistant</h3>
             <span className="px-2 py-0.5 rounded border border-[#FFC24B]/40 bg-[#12243A] text-xs font-medium text-[#FFC24B]">
               AI · Public portfolio only
             </span>
@@ -96,7 +96,7 @@ export default function LogModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close The Log"
+            aria-label="Close Portfolio Assistant"
             className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 rounded-md border border-[#E8F1EF]/25 text-sm text-[#E8F1EF] hover:border-[#FFC24B]"
           >
             Close
@@ -138,14 +138,14 @@ export default function LogModal({
                 }`}
               >
                 <span className="block text-[11px] font-semibold uppercase tracking-wider mb-1 text-[#FFC24B]">
-                  {msg.role === 'user' ? 'You' : 'The Log (AI)'}
+                  {msg.role === 'user' ? 'You' : 'Portfolio Assistant'}
                 </span>
                 <p className="whitespace-pre-wrap break-words">{msg.content}</p>
               </div>
             ))}
             {loading && (
               <div className="mr-6 rounded-lg p-3.5 bg-[#12243A] border border-[#E8F1EF]/15 text-sm text-[#B6CBC6]">
-                Checking the ship&rsquo;s log...
+                Checking the portfolio...
               </div>
             )}
             <div ref={endRef} />
