@@ -39,7 +39,7 @@ export default function Hud({
         </div>
       )}
 
-      <header className="max-w-6xl mx-auto px-2 sm:px-6 pt-3 flex items-center justify-between gap-1.5 sm:gap-3">
+      <header className="max-w-6xl mx-auto px-2 sm:px-6 pt-3 flex items-center justify-center sm:justify-between gap-1.5 sm:gap-3">
         <Link
           to="/"
           aria-label="Soham Penshanwar portfolio home"
@@ -128,7 +128,7 @@ export default function Hud({
           {/* Always-visible recruiter escape hatch */}
           <Link
             to="/resume"
-            className="pointer-events-auto inline-flex items-center min-h-[44px] px-3 sm:px-4 py-2 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs sm:text-sm font-medium text-[#E8F1EF] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors shrink-0 whitespace-nowrap"
+            className="pointer-events-auto hidden sm:inline-flex items-center min-h-[44px] px-3 sm:px-4 py-2 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs sm:text-sm font-medium text-[#E8F1EF] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors shrink-0 whitespace-nowrap"
           >
             Resume view
           </Link>
@@ -136,17 +136,23 @@ export default function Hud({
       </header>
 
       {/* Mobile secondary bar (< sm) keeps 390px top row uncluttered while >=44px tap targets */}
-      <div className="sm:hidden max-w-6xl mx-auto px-2 pt-1.5 flex items-center justify-end gap-1.5">
+      <div className="sm:hidden max-w-6xl mx-auto px-2 pt-1.5 flex flex-wrap items-center justify-center gap-1">
         {autoSailing && (
           <button
             type="button"
             onClick={onStopAutoSail}
             aria-label="Pause automatic sailing"
-            className="pointer-events-auto inline-flex items-center min-h-[44px] px-3 py-1.5 rounded-md bg-[#FFC24B] text-[#0C1A2B] text-xs font-semibold shadow-lg"
+            className="pointer-events-auto inline-flex items-center min-h-[44px] px-2.5 py-1.5 rounded-md bg-[#FFC24B] text-[#0C1A2B] text-xs font-semibold shadow-lg"
           >
             Pause sail
           </button>
         )}
+        <Link
+          to="/resume"
+          className="pointer-events-auto inline-flex items-center min-h-[44px] px-2.5 py-1.5 rounded-md bg-[#0C1A2B]/95 border border-[#E8F1EF]/25 text-xs font-medium text-[#E8F1EF] whitespace-nowrap"
+        >
+          Resume
+        </Link>
         <button
           type="button"
           onClick={onToggleSound}

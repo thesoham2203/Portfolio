@@ -16,6 +16,7 @@ import ChapterTwo from './stations/ChapterTwo'
 import ChapterThree from './stations/ChapterThree'
 import ChapterFour from './stations/ChapterFour'
 import ChapterFive from './stations/ChapterFive'
+import { getSwipeDirection } from './mobileSwipe'
 
 const LazyProjectModal = lazy(() => import('./ProjectModal'))
 const LazyPosterModal = lazy(() => import('../poster/PosterModal'))
@@ -44,6 +45,14 @@ function getSubtitleForProgress(chapters, p) {
   return current
 }
 
+function isSwipeExcludedTarget(target) {
+  return (
+    typeof Element !== 'undefined' &&
+    target instanceof Element &&
+    target.closest('a, button, input, textarea, select, [contenteditable="true"], [role="dialog"]')
+  )
+}
+
 export default function VoyagePage() {
   const [searchParams] = useSearchParams()
   const rawPosterCode = searchParams.get('poster')
@@ -52,6 +61,7 @@ export default function VoyagePage() {
   const trackRef = useRef(null)
   const stageRef = useRef(null)
   const sailRafRef = useRef(0)
+  const touchStartRef = useRef(null)
 
   const [reducedMotion, setReducedMotion] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false
@@ -247,6 +257,43 @@ export default function VoyagePage() {
     [reducedMotion, stopAutoSail]
   )
 
+  const handleTouchStart = useCallback((event) => {
+    if (!window.matchMedia('(max-width: 639px)').matches || isSwipeExcludedTarget(event.target)) {
+      touchStartRef.current = null
+      return
+    }
+
+    const touch = event.changedTouches[0]
+    if (touch) touchStartRef.current = { x: touch.clientX, y: touch.clientY }
+  }, [])
+
+  const handleTouchEnd = useCallback(
+    (event) => {
+      const start = touchStartRef.current
+      touchStartRef.current = null
+      if (!start || !window.matchMedia('(max-width: 639px)').matches || isSwipeExcludedTarget(event.target)) {
+        return
+      }
+
+      const touch = event.changedTouches[0]
+      if (!touch) return
+
+      const direction = getSwipeDirection(start.x, start.y, touch.clientX, touch.clientY)
+      if (direction === 0) return
+
+      const nextStation = Math.max(
+        0,
+        Math.min(story.chapters.length - 1, activeStation + (direction < 0 ? 1 : -1))
+      )
+      if (nextStation !== activeStation) jumpToStation(nextStation)
+    },
+    [activeStation, jumpToStation]
+  )
+
+  const handleTouchCancel = useCallback(() => {
+    touchStartRef.current = null
+  }, [])
+
   const handleOpenProject = useCallback((project, tab = 'blueprint') => {
     stopAutoSail()
     setModalProject(project)
@@ -318,7 +365,12 @@ export default function VoyagePage() {
   // Reduced-motion static vertical stack (same art, no camera)
   if (reducedMotion) {
     return (
-      <div className="min-h-screen bg-[#0C1A2B] text-[#E8F1EF]">
+      <div
+        className="min-h-screen bg-[#0C1A2B] text-[#E8F1EF]"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
+      >
         <Hud
           chapters={story.chapters}
           activeIndex={activeStation}
@@ -387,7 +439,12 @@ export default function VoyagePage() {
   }
 
   return (
-    <div className="relative bg-[#0C1A2B] text-[#E8F1EF]">
+    <div
+      className="relative bg-[#0C1A2B] text-[#E8F1EF]"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
+    >
       <Hud
         chapters={story.chapters}
         activeIndex={activeStation}
