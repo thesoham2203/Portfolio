@@ -72,20 +72,68 @@ export const INCIDENT_SCENARIOS = {
 3 2026-11-18T10:02:48Z ERROR [payment-api] Upstream bank gateway timeout after 5000ms (txn=TXN9924)
 4 2026-11-18T10:03:19Z ERROR [checkout-svc] Cascading circuit breaker OPEN waiting on payment-api
 5 2026-11-18T10:04:05Z FATAL [ledger-worker] Retry budget exhausted for settlement batch #812
-6 2026-11-18T10:04:55Z ERROR [payment-api] Socket read timeout on UPI acquirer pool`
+6 2026-11-18T10:04:55Z ERROR [payment-api] Socket read timeout on UPI acquirer pool`,
+    aiDraft: {
+      grounded: {
+        line: 4,
+        service: 'checkout-svc',
+        draftText: 'Line 4 [checkout-svc]: Cascading circuit breaker OPEN waiting on payment-api.',
+        lockLabel: 'Lock verified Line 4 finding [checkout-svc]',
+        lockedLabel: 'Verified Line 4 cascade locked'
+      },
+      ungrounded: {
+        line: 19,
+        service: 'redis-cache',
+        draftText: 'Line 19 [redis-cache]: Cache eviction storm caused acquirer socket drops.',
+        stripLabel: 'Strip hallucinated Line 19 claim [redis-cache]',
+        strippedLabel: 'Ungrounded Line 19 claim stripped (0 unverified)'
+      }
+    }
   },
   auth_failure: {
     label: 'auth_service_failure.log',
     raw: `1 2026-11-18T14:10:00Z INFO  [auth-svc] JWKS key rotation started
 2 2026-11-18T14:11:12Z ERROR [auth-svc] RS256 signature verification failed: kid=v4 missing
 3 2026-11-18T14:12:30Z ERROR [auth-svc] JWT token validation rejected (401 burst: 42 req/min)
-4 2026-11-18T14:13:45Z ERROR [auth-svc] OAuth2 refresh failed against identity store`
+4 2026-11-18T14:13:45Z ERROR [auth-svc] OAuth2 refresh failed against identity store`,
+    aiDraft: {
+      grounded: {
+        line: 2,
+        service: 'auth-svc',
+        draftText: 'Line 2 [auth-svc]: RS256 signature verification failed because kid=v4 is missing.',
+        lockLabel: 'Lock verified Line 2 finding [auth-svc]',
+        lockedLabel: 'Verified Line 2 JWKS failure locked'
+      },
+      ungrounded: {
+        line: 11,
+        service: 'ldap-proxy',
+        draftText: 'Line 11 [ldap-proxy]: Upstream directory bind timed out after 30s.',
+        stripLabel: 'Strip hallucinated Line 11 claim [ldap-proxy]',
+        strippedLabel: 'Ungrounded Line 11 claim stripped (0 unverified)'
+      }
+    }
   },
   healthy: {
     label: 'healthy_system.log',
     raw: `1 2026-11-18T08:00:00Z INFO  [api-gateway] Worker pool ready (8 threads)
 2 2026-11-18T08:01:00Z INFO  [postgres] Connection pool latency 2.4ms
-3 2026-11-18T08:02:00Z INFO  [consent-svc] 142 consents verified, 0 anomalies`
+3 2026-11-18T08:02:00Z INFO  [consent-svc] 142 consents verified, 0 anomalies`,
+    aiDraft: {
+      grounded: {
+        line: 3,
+        service: 'consent-svc',
+        draftText: 'Line 3 [consent-svc]: 142 consents verified with 0 anomalies (Score 0).',
+        lockLabel: 'Confirm healthy Line 3 baseline [consent-svc]',
+        lockedLabel: 'Healthy Line 3 baseline confirmed'
+      },
+      ungrounded: {
+        line: 9,
+        service: 'worker-oom',
+        draftText: 'Line 9 [worker-oom]: Silent worker OOM restart suppressed gateway alerts.',
+        stripLabel: 'Strip hallucinated Line 9 alarm [worker-oom]',
+        strippedLabel: 'Ungrounded Line 9 alarm stripped (0 unverified)'
+      }
+    }
   }
 }
 

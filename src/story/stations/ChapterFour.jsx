@@ -29,9 +29,14 @@ export default function ChapterFour({ chapter, projects, status, onOpenProject }
               key={proj.id}
               type="button"
               onClick={() => onOpenProject(proj, proj.hasLiveDemo ? 'mission' : 'blueprint')}
-              className="inline-flex items-center min-h-[44px] px-3 py-1.5 rounded-md border border-[#E8F1EF]/25 bg-[#12243A] text-xs sm:text-sm font-medium text-[#E8F1EF] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-3 py-1.5 rounded-md border border-[#E8F1EF]/25 bg-[#12243A] text-xs sm:text-sm font-medium text-[#E8F1EF] hover:border-[#FFC24B] hover:text-[#FFC24B] transition-colors"
             >
-              {proj.name}
+              <span>{proj.name}</span>
+              {proj.hasLiveDemo && (
+                <span className="rounded bg-[#FFC24B]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#FFC24B]">
+                  Live mission
+                </span>
+              )}
             </button>
           ))}
         </div>

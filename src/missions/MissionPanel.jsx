@@ -75,6 +75,7 @@ function PolicyVaultMission() {
               <button
                 key={scope}
                 type="button"
+                aria-pressed={active}
                 onClick={() => toggleScope(scope)}
                 className={`min-h-[44px] px-3 py-1.5 rounded-md text-xs font-mono border ${
                   active
@@ -95,6 +96,7 @@ function PolicyVaultMission() {
             <button
               key={val}
               type="button"
+              aria-pressed={ttl === val}
               onClick={() => {
                 setTtl(val)
                 setFeedback(null)
@@ -147,12 +149,14 @@ function IncidentMission() {
   const [lockedReal, setLockedReal] = useState(false)
   const [rejectedFake, setRejectedFake] = useState(false)
 
+  const scenario = INCIDENT_SCENARIOS[scenarioKey]
   const analysis = analyzeIncidentLogs(logs)
+  const bothVerified = lockedReal && rejectedFake
 
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-[#FFC24B]/35 bg-[#12243A] p-3.5 text-xs sm:text-sm text-[#E8F1EF]">
-        <strong className="text-[#FFC24B]">Objective:</strong> Inspect the deterministic severity floor, lock the line-verified cascade finding, and reject the ungrounded AI claim.
+        <strong className="text-[#FFC24B]">Objective:</strong> Inspect the deterministic severity floor, lock the line-verified finding from the active log stream, and strip the ungrounded AI claim.
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -160,9 +164,12 @@ function IncidentMission() {
           <button
             key={key}
             type="button"
+            aria-pressed={scenarioKey === key}
             onClick={() => {
               setScenarioKey(key)
               setLogs(sc.raw)
+              setLockedReal(false)
+              setRejectedFake(false)
             }}
             className={`min-h-[44px] px-3 py-1.5 rounded-md text-xs font-mono border ${
               scenarioKey === key
@@ -182,7 +189,11 @@ function IncidentMission() {
         <textarea
           id="mission-incident-logs"
           value={logs}
-          onChange={(e) => setLogs(e.target.value)}
+          onChange={(e) => {
+            setLogs(e.target.value)
+            setLockedReal(false)
+            setRejectedFake(false)
+          }}
           rows={5}
           className="w-full rounded-lg border border-[#E8F1EF]/20 bg-[#07111D] p-3 font-mono text-xs text-[#E8F1EF]"
         />
@@ -211,9 +222,16 @@ function IncidentMission() {
         </div>
       </div>
 
+      <div className="rounded-lg border border-[#E8F1EF]/15 bg-[#07111D] p-3.5 space-y-1.5 text-xs font-mono">
+        <div className="text-[#B6CBC6]">Simulated LLM Draft (verify citations against stream)</div>
+        <p className="text-[#CFE6E1]">• {scenario.aiDraft.grounded.draftText}</p>
+        <p className="text-[#F6B38A]">• {scenario.aiDraft.ungrounded.draftText}</p>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button
           type="button"
+          aria-pressed={lockedReal}
           onClick={() => setLockedReal(true)}
           disabled={lockedReal}
           className={`min-h-[44px] p-3 rounded-lg border text-left text-xs font-mono ${
@@ -223,12 +241,13 @@ function IncidentMission() {
           }`}
         >
           {lockedReal
-            ? '✓ Verified Line 4 cascade locked'
-            : 'Lock verified Line 4 finding [checkout-svc]'}
+            ? `✓ ${scenario.aiDraft.grounded.lockedLabel}`
+            : scenario.aiDraft.grounded.lockLabel}
         </button>
 
         <button
           type="button"
+          aria-pressed={rejectedFake}
           onClick={() => setRejectedFake(true)}
           disabled={rejectedFake}
           className={`min-h-[44px] p-3 rounded-lg border text-left text-xs font-mono ${
@@ -238,10 +257,19 @@ function IncidentMission() {
           }`}
         >
           {rejectedFake
-            ? '✓ Ungrounded Line 19 claim stripped (0 unverified)'
-            : 'Strip hallucinated Line 19 claim [redis-cache]'}
+            ? `✓ ${scenario.aiDraft.ungrounded.strippedLabel}`
+            : scenario.aiDraft.ungrounded.stripLabel}
         </button>
       </div>
+
+      {bothVerified && (
+        <div
+          role="status"
+          className="rounded-lg border border-[#CFE6E1]/40 bg-[#1F6F78]/35 p-3 text-xs font-mono text-[#E8F1EF]"
+        >
+          CITATION AUDIT PASSED: {analysis.severity.toUpperCase()} ({analysis.score}/100) · Line {scenario.aiDraft.grounded.line} verified · Line {scenario.aiDraft.ungrounded.line} rejected · unverified_ai_claims 0.
+        </div>
+      )}
     </div>
   )
 }
@@ -297,6 +325,7 @@ function RedactMission() {
             <button
               key={lvl}
               type="button"
+              aria-pressed={level === lvl}
               onClick={() => {
                 setLevel(lvl)
                 setFeedback(null)
@@ -317,6 +346,7 @@ function RedactMission() {
             <button
               key={m}
               type="button"
+              aria-pressed={mode === m}
               onClick={() => setMode(m)}
               className={`min-h-[44px] px-3 py-1.5 rounded text-xs font-mono border capitalize ${
                 mode === m
@@ -350,7 +380,11 @@ function RedactMission() {
               {result.detections.length}/{maxCoverage.detections.length} masked · 0B persisted
             </span>
           </div>
-          <pre className="h-[130px] overflow-auto rounded-lg border border-[#E8F1EF]/20 bg-[#07111D] p-3 font-mono text-xs text-[#E8F1EF] whitespace-pre-wrap">
+          <pre
+            aria-label="Redacted output"
+            aria-live="polite"
+            className="h-[130px] overflow-auto rounded-lg border border-[#E8F1EF]/20 bg-[#07111D] p-3 font-mono text-xs text-[#E8F1EF] whitespace-pre-wrap"
+          >
             {result.output}
           </pre>
         </div>

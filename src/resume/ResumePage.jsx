@@ -6,6 +6,8 @@ import '../styles/mono.css'
 export default function ResumePage() {
   const { owner, thesis, experience, projects, awards, education, leadership, skills } = story
   const [primaryProject, ...otherProjects] = projects
+  const coreSystems = otherProjects.filter((p) => (p.flowSteps || []).length > 0)
+  const additionalSystems = otherProjects.filter((p) => (p.flowSteps || []).length === 0)
 
   return (
     <div className="min-h-screen bg-[#CFE6E1] text-[#0C1A2B]">
@@ -51,19 +53,19 @@ export default function ResumePage() {
           <p className="text-sm font-semibold text-[#184F56]">
             {owner.availability}
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 items-end">
-            <div className="space-y-2">
-              <h1 id="resume-heading" className="text-4xl sm:text-5xl font-display tracking-tight text-[#0C1A2B]">
-                {owner.name}
-              </h1>
-              <p className="text-base sm:text-lg font-medium text-[#0C1A2B]">
-                {owner.role}
-              </p>
-              <p className="text-sm text-[#184F56]">{owner.educationHeadline} · {owner.location}</p>
-            </div>
-            <div className="rounded-lg border border-[#0C1A2B]/15 bg-[#E8F1EF] px-4 py-3 text-sm text-[#184F56] font-semibold sm:max-w-[18rem]">
-              Available for full-time software, AI and backend roles
-            </div>
+          <div className="space-y-2">
+            <h1 id="resume-heading" className="text-4xl sm:text-5xl font-display tracking-tight text-[#0C1A2B]">
+              {owner.name}
+            </h1>
+            <p className="text-base sm:text-lg font-medium text-[#0C1A2B]">
+              {owner.role}
+            </p>
+            <p className="text-sm text-[#184F56]">
+              {owner.educationHeadline} · {owner.location} ·{' '}
+              <a href={`mailto:${owner.email}`} className="underline underline-offset-4 hover:text-[#0C1A2B]">
+                {owner.email}
+              </a>
+            </p>
           </div>
 
           <blockquote className="measure border-l-4 border-[#184F56] pl-4 py-1 text-base sm:text-lg font-medium text-[#0C1A2B]">
@@ -74,25 +76,12 @@ export default function ResumePage() {
             {owner.tagline}
           </p>
 
-          <nav aria-label="Direct links" className="flex flex-wrap gap-3 pt-2 no-print">
-            <a
-              href={owner.cvUrl}
-              download="Soham_Penshanwar_CV.pdf"
-              className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-md bg-[#0C1A2B] text-[#E8F1EF] text-sm font-semibold hover:bg-[#162c47] transition-colors"
-            >
-              Download resume
-            </a>
-            <a
-              href={`mailto:${owner.email}`}
-              className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-md border border-[#0C1A2B]/30 bg-[#E8F1EF] text-[#0C1A2B] text-sm font-medium hover:border-[#0C1A2B] transition-colors"
-            >
-              {owner.email}
-            </a>
+          <nav aria-label="Direct links" className="flex flex-wrap gap-3 pt-1 no-print">
             <a
               href={owner.links.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-md border border-[#0C1A2B]/30 bg-[#E8F1EF] text-[#0C1A2B] text-sm font-medium hover:border-[#0C1A2B] transition-colors"
+              className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-md bg-[#0C1A2B] text-[#E8F1EF] text-sm font-semibold hover:bg-[#162c47] transition-colors"
             >
               GitHub ({owner.publicReposCount} public repos)
             </a>
@@ -157,7 +146,7 @@ export default function ResumePage() {
                     {primaryProject.name}
                   </h3>
                   <p className="text-sm text-[#184F56]">
-                    {primaryProject.domain} -{primaryProject.period}
+                    {primaryProject.domain} · {primaryProject.period}
                   </p>
                 </div>
                 <a
@@ -233,58 +222,71 @@ export default function ResumePage() {
             </article>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {otherProjects.map((proj) => (
-              <article
-                key={proj.id}
-                className="rounded-lg bg-[#E8F1EF] border border-[#0C1A2B]/15 p-5 flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#184F56]">{proj.domain}</span>
-                    <span className="text-xs text-[#0C1A2B]/75">{proj.period}</span>
-                  </div>
-                  <h3 className="text-lg font-display text-[#0C1A2B]">{proj.name}</h3>
-                  <p className="text-xs font-semibold text-[#0C1A2B]/85">{proj.proofBadge}</p>
-                  <p className="text-sm text-[#0C1A2B]/90">{proj.summary}</p>
-                </div>
+          {[
+            { heading: 'Core Systems', items: coreSystems },
+            { heading: 'Additional Engineering & Research', items: additionalSystems }
+          ].map(
+            (group) =>
+              group.items.length > 0 && (
+                <div key={group.heading} className="space-y-4">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-[#184F56]">
+                    {group.heading}
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {group.items.map((proj) => (
+                      <article
+                        key={proj.id}
+                        className="rounded-lg bg-[#E8F1EF] border border-[#0C1A2B]/15 p-5 flex flex-col justify-between gap-3"
+                      >
+                        <div className="space-y-2">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="text-xs font-semibold text-[#184F56]">{proj.domain}</span>
+                            <span className="text-xs text-[#0C1A2B]/75">{proj.period}</span>
+                          </div>
+                          <h4 className="text-lg font-display text-[#0C1A2B]">{proj.name}</h4>
+                          <p className="text-xs font-semibold text-[#0C1A2B]/85">{proj.proofBadge}</p>
+                          <p className="text-sm text-[#0C1A2B]/90">{proj.summary}</p>
+                        </div>
 
-                <div className="space-y-2 pt-2 border-t border-[#0C1A2B]/10">
-                  <p className="text-xs font-mono text-[#184F56]">{proj.stack.join(' / ')}</p>
-                  <div className="flex flex-wrap gap-3 text-sm font-medium no-print">
-                    <a
-                      href={proj.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center min-h-[44px] text-[#0C1A2B] underline underline-offset-4 hover:text-[#184F56]"
-                    >
-                      GitHub
-                    </a>
-                    {proj.secondaryUrl && (
-                      <a
-                        href={proj.secondaryUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center min-h-[44px] text-[#0C1A2B] underline underline-offset-4 hover:text-[#184F56]"
-                      >
-                        Companion repo
-                      </a>
-                    )}
-                    {proj.demoUrl && (
-                      <a
-                        href={proj.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center min-h-[44px] text-[#0C1A2B] underline underline-offset-4 hover:text-[#184F56]"
-                      >
-                        Demo video
-                      </a>
-                    )}
+                        <div className="space-y-2 pt-2 border-t border-[#0C1A2B]/10">
+                          <p className="text-xs font-mono text-[#184F56]">{proj.stack.join(' / ')}</p>
+                          <div className="flex flex-wrap gap-3 text-sm font-medium no-print">
+                            <a
+                              href={proj.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center min-h-[44px] text-[#0C1A2B] underline underline-offset-4 hover:text-[#184F56]"
+                            >
+                              GitHub
+                            </a>
+                            {proj.secondaryUrl && (
+                              <a
+                                href={proj.secondaryUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center min-h-[44px] text-[#0C1A2B] underline underline-offset-4 hover:text-[#184F56]"
+                              >
+                                Companion repo
+                              </a>
+                            )}
+                            {proj.demoUrl && (
+                              <a
+                                href={proj.demoUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center min-h-[44px] text-[#0C1A2B] underline underline-offset-4 hover:text-[#184F56]"
+                              >
+                                Demo video
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
+              )
+          )}
         </section>
 
         {/* Awards & IP */}
@@ -326,7 +328,7 @@ export default function ResumePage() {
                 </div>
                 <h3 className="text-lg font-display text-[#0C1A2B]">{edu.degree}</h3>
                 <p className="text-sm text-[#0C1A2B]/85">
-                  {edu.institution} -{edu.location}
+                  {edu.institution} — {edu.location}
                 </p>
               </div>
             ))}

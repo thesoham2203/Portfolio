@@ -29,10 +29,16 @@ export default function PosterModal({ open, onClose }) {
   const [copied, setCopied] = useState(false)
   const [statusMsg, setStatusMsg] = useState('')
 
+  const [photoError, setPhotoError] = useState('')
+
   const sanitized = useMemo(
     () => sanitizePosterPayload(rawName, rawDream, edition),
     [rawName, rawDream, edition]
   )
+  const nameTrimmed = rawName.trim()
+  const dreamTrimmed = rawDream.trim()
+  const nameStripped = Boolean(nameTrimmed) && nameTrimmed !== sanitized.name
+  const dreamStripped = Boolean(dreamTrimmed) && dreamTrimmed !== sanitized.dream
   const traits = useMemo(
     () => computePosterTraits(sanitized.name, sanitized.dream),
     [sanitized.name, sanitized.dream]
@@ -47,12 +53,26 @@ export default function PosterModal({ open, onClose }) {
   useEffect(() => {
     if (!photoFile) {
       setPosterizedPhoto(null)
+      setPhotoError('')
       return undefined
     }
     let active = true
-    processPhotoFile(photoFile, photoFinish).then((url) => {
-      if (active && url) setPosterizedPhoto(url)
-    })
+    setPhotoError('')
+    processPhotoFile(photoFile, photoFinish)
+      .then((url) => {
+        if (!active) return
+        if (url) {
+          setPosterizedPhoto(url)
+        } else {
+          setPosterizedPhoto(null)
+          setPhotoError('Unsupported or unreadable image file. Try a PNG or JPEG portrait.')
+        }
+      })
+      .catch(() => {
+        if (!active) return
+        setPosterizedPhoto(null)
+        setPhotoError('Could not decode that image locally. Try another PNG or JPEG file.')
+      })
     return () => {
       active = false
     }
@@ -172,8 +192,13 @@ export default function PosterModal({ open, onClose }) {
               value={rawName}
               onChange={(e) => setRawName(e.target.value)}
               placeholder="Wayfarer"
-              className="w-full min-h-[44px] rounded-md border border-[#E8F1EF]/25 bg-[#12243A] px-3.5 py-2 text-base text-[#E8F1EF] placeholder:text-[#B6CBC6]/60"
+              className="w-full min-h-[44px] rounded-md border border-[#E8F1EF]/25 bg-[#12243A] px-3.5 py-2 text-base text-[#E8F1EF] placeholder:text-[#B6CBC6]/80"
             />
+            {nameStripped && (
+              <p role="status" className="text-xs text-[#F6B38A]">
+                Unsupported punctuation is omitted on the poster ({sanitized.name}).
+              </p>
+            )}
           </div>
 
           <div className="space-y-1.5">
@@ -190,8 +215,13 @@ export default function PosterModal({ open, onClose }) {
               value={rawDream}
               onChange={(e) => setRawDream(e.target.value)}
               placeholder="To build something worth trusting"
-              className="w-full min-h-[44px] rounded-md border border-[#E8F1EF]/25 bg-[#12243A] px-3.5 py-2 text-base text-[#E8F1EF] placeholder:text-[#B6CBC6]/60"
+              className="w-full min-h-[44px] rounded-md border border-[#E8F1EF]/25 bg-[#12243A] px-3.5 py-2 text-base text-[#E8F1EF] placeholder:text-[#B6CBC6]/80"
             />
+            {dreamStripped && (
+              <p role="status" className="text-xs text-[#F6B38A]">
+                Unsupported punctuation is omitted on the poster ({sanitized.dream}).
+              </p>
+            )}
             <div className="flex flex-wrap gap-1.5 pt-1">
               {DREAM_PRESETS.map((preset) => (
                 <button
@@ -249,7 +279,13 @@ export default function PosterModal({ open, onClose }) {
                 onChange={handlePhotoChange}
                 className="text-xs text-[#B6CBC6] file:mr-3 file:min-h-[44px] file:px-3 file:py-2 file:rounded-md file:border file:border-[#E8F1EF]/25 file:bg-[#12243A] file:text-[#E8F1EF] file:cursor-pointer"
               />
-              {photoFile && (
+              {photoError && (
+              <p role="status" className="text-xs text-[#F6B38A]">
+                {photoError}
+              </p>
+            )}
+
+            {photoFile && !photoError && (
                 <button
                   type="button"
                   onClick={() => {
@@ -263,7 +299,13 @@ export default function PosterModal({ open, onClose }) {
               )}
             </div>
 
-            {photoFile && (
+            {photoError && (
+              <p role="status" className="text-xs text-[#F6B38A]">
+                {photoError}
+              </p>
+            )}
+
+            {photoFile && !photoError && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {PHOTO_FINISHES.map((f) => (
                   <button
@@ -323,14 +365,16 @@ export default function PosterModal({ open, onClose }) {
           )}
         </div>
 
-        <WantedPoster
-          name={sanitized.name}
-          subtitle={traits.title}
-          dream={sanitized.dream}
-          serial={traits.serial}
-          edition={sanitized.edition}
-          posterizedDataUrl={posterizedPhoto}
-        />
+        <div className="order-first md:order-last">
+          <WantedPoster
+            name={sanitized.name}
+            subtitle={traits.title}
+            dream={sanitized.dream}
+            serial={traits.serial}
+            edition={sanitized.edition}
+            posterizedDataUrl={posterizedPhoto}
+          />
+        </div>
       </div>
     </FocusModal>
   )

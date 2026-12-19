@@ -9,14 +9,19 @@ export default function ChapterThree({
   onOpenProject
 }) {
   const [selectedGate, setSelectedGate] = useState(0)
+  const [manualOverride, setManualOverride] = useState(false)
 
-  // Follow scroll-driven gate progression while Chapter 3 is active
+  // Follow scroll-driven gate progression until the user manually inspects a gate
   useEffect(() => {
-    if (status === 'present') {
+    if (status !== 'present') {
+      setManualOverride(false)
+      return
+    }
+    if (!manualOverride) {
       const clamped = Math.min(3, Math.max(0, passedGates))
       setSelectedGate(clamped)
     }
-  }, [passedGates, status])
+  }, [passedGates, status, manualOverride])
 
   const gates = policyVault.flowSteps
   const activeGate = gates[selectedGate] || gates[0]
@@ -29,7 +34,7 @@ export default function ChapterThree({
       className="max-w-2xl"
     >
       <ul className="space-y-1 text-xs sm:text-sm text-[#E8F1EF]/90">
-        {chapter.facts.slice(0, 2).map((fact) => (
+        {chapter.facts.map((fact) => (
           <li key={fact}>
             <RedactedText>{fact}</RedactedText>
           </li>
@@ -46,7 +51,11 @@ export default function ChapterThree({
               <button
                 key={gate.step}
                 type="button"
-                onClick={() => setSelectedGate(idx)}
+                aria-pressed={isActive}
+                onClick={() => {
+                  setManualOverride(true)
+                  setSelectedGate(idx)
+                }}
                 className={`min-h-[44px] px-2.5 py-2 rounded-md border text-left transition-colors ${
                   isActive
                     ? 'border-[#FFC24B] bg-[#162C46] text-[#E8F1EF]'
@@ -84,7 +93,7 @@ export default function ChapterThree({
           onClick={() => onOpenProject(policyVault, 'mission')}
           className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-md bg-[#FFC24B] text-[#0C1A2B] text-sm font-semibold hover:bg-[#ffd073]"
         >
-          Open the chart
+          Play PolicyVault mission
         </button>
         <a
           href={policyVault.githubUrl}

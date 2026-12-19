@@ -18,6 +18,7 @@ export default function LogModal({
   const [draft, setDraft] = useState('')
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
+  const [failedPrompt, setFailedPrompt] = useState('')
   const endRef = useRef(null)
 
   useEffect(() => {
@@ -29,31 +30,42 @@ export default function LogModal({
     if (!question || loading) return
 
     setErrorMsg('')
-    const nextHistory = [...messages, { role: 'user', content: question }]
-    onUpdateMessages(nextHistory)
-    setDraft('')
+    setFailedPrompt('')
+    const requestHistory = [...messages, { role: 'user', content: question }]
     setLoading(true)
 
     try {
       const res = await fetch('/api/log', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: nextHistory.slice(-6) })
+        body: JSON.stringify({ messages: requestHistory.slice(-6) })
       })
 
-      const data = await res.json().catch(() => ({}))
+      const contentType = res.headers.get('content-type') || ''
+      const data = contentType.includes('application/json')
+        ? await res.json().catch(() => null)
+        : null
+
       if (!res.ok) {
+        setFailedPrompt(question)
         setErrorMsg(
-          data.error ||
+          data?.error ||
             'The Portfolio Assistant could not answer right now. Open /resume for the full portfolio.'
         )
         return
       }
 
-      if (typeof data.reply === 'string' && data.reply.trim()) {
-        onUpdateMessages([...nextHistory, { role: 'assistant', content: data.reply.trim() }])
+      if (typeof data?.reply === 'string' && data.reply.trim()) {
+        onUpdateMessages([...requestHistory, { role: 'assistant', content: data.reply.trim() }])
+        setDraft('')
+      } else {
+        setFailedPrompt(question)
+        setErrorMsg(
+          'The Portfolio Assistant endpoint is unavailable here. Open /resume for the full portfolio.'
+        )
       }
     } catch {
+      setFailedPrompt(question)
       setErrorMsg('Network error reaching the Portfolio Assistant. Open /resume anytime.')
     } finally {
       setLoading(false)
@@ -87,6 +99,7 @@ export default function LogModal({
               onClick={() => {
                 onUpdateMessages([])
                 setErrorMsg('')
+                setFailedPrompt('')
               }}
               className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-md border border-[#E8F1EF]/20 text-xs text-[#B6CBC6] hover:text-[#E8F1EF] hover:border-[#FFC24B]"
             >
@@ -158,13 +171,25 @@ export default function LogModal({
             className="rounded-lg border border-[#F6B38A]/45 bg-[#2A1B24] p-3 text-xs sm:text-sm text-[#F6B38A] flex flex-wrap items-center justify-between gap-2"
           >
             <span>{errorMsg}</span>
-            <Link
-              to="/resume"
-              onClick={onClose}
-              className="inline-flex items-center min-h-[44px] px-3 rounded bg-[#FFC24B] text-[#0C1A2B] font-semibold text-xs"
-            >
-              Open Resume view
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {failedPrompt && (
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => sendQuestion(failedPrompt)}
+                  className="inline-flex items-center min-h-[44px] px-3 rounded border border-[#F6B38A]/50 text-[#F6B38A] hover:border-[#FFC24B] hover:text-[#FFC24B] font-semibold text-xs"
+                >
+                  Retry
+                </button>
+              )}
+              <Link
+                to="/resume"
+                onClick={onClose}
+                className="inline-flex items-center min-h-[44px] px-3 rounded bg-[#FFC24B] text-[#0C1A2B] font-semibold text-xs"
+              >
+                Open Resume view
+              </Link>
+            </div>
           </div>
         )}
 
@@ -181,7 +206,7 @@ export default function LogModal({
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder="e.g. What stack powers PolicyVault Nexus?"
-              className="flex-1 min-h-[44px] rounded-md border border-[#E8F1EF]/25 bg-[#12243A] px-3.5 py-2 text-sm sm:text-base text-[#E8F1EF] placeholder:text-[#B6CBC6]/60"
+              className="flex-1 min-h-[44px] rounded-md border border-[#E8F1EF]/25 bg-[#12243A] px-3.5 py-2 text-sm sm:text-base text-[#E8F1EF] placeholder:text-[#B6CBC6]/80"
             />
             <button
               type="submit"

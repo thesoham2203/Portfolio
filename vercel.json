@@ -53,6 +53,10 @@
       "destination": "/resume.html"
     },
     {
+      "source": "/resume/",
+      "destination": "/resume.html"
+    },
+    {
       "source": "/p/:code",
       "destination": "/api/p?code=:code"
     },

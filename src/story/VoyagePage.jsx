@@ -46,11 +46,12 @@ function getSubtitleForProgress(chapters, p) {
 }
 
 function isSwipeExcludedTarget(target) {
-  return (
-    typeof Element !== 'undefined' &&
-    target instanceof Element &&
-    target.closest('a, button, input, textarea, select, [contenteditable="true"], [role="dialog"]')
-  )
+  if (typeof Element === 'undefined' || !(target instanceof Element)) return false
+  if (target.closest('a, button, input, textarea, select, [contenteditable="true"], [role="dialog"]')) {
+    return true
+  }
+  const card = target.closest('[data-station-card]')
+  return Boolean(card && card.scrollHeight > card.clientHeight + 2)
 }
 
 export default function VoyagePage() {
@@ -315,6 +316,10 @@ export default function VoyagePage() {
           onStopAutoSail={stopAutoSail}
           receivedPoster={receivedPoster}
           reducedMotion={reducedMotion}
+          onOpenPosterGenerator={() => {
+            stopAutoSail()
+            setPosterOpen(true)
+          }}
         />
       )
     }
@@ -387,7 +392,11 @@ export default function VoyagePage() {
           onDismissBanner={() => setBannerDismissed(true)}
         />
 
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16 space-y-12">
+        <main
+          className={`max-w-5xl mx-auto px-4 sm:px-6 pb-16 space-y-12 ${
+            showResumeBanner ? 'pt-44 sm:pt-32' : 'pt-32 sm:pt-24'
+          }`}
+        >
           {story.chapters.map((ch, idx) => (
             <section
               key={ch.id}
@@ -405,8 +414,14 @@ export default function VoyagePage() {
                 </div>
               </div>
               <div className="p-4 sm:p-6 space-y-3">
-                {ch.narration?.[0]?.line && (
-                  <p className="text-sm font-display text-[#FFC24B]">{ch.narration[0].line}</p>
+                {ch.narration?.length > 0 && (
+                  <div className="space-y-1">
+                    {ch.narration.map((cue) => (
+                      <p key={cue.at} className="text-sm font-display text-[#FFC24B]">
+                        {cue.line}
+                      </p>
+                    ))}
+                  </div>
                 )}
                 {renderChapterContent(ch, idx, 'present')}
               </div>
@@ -587,10 +602,10 @@ export default function VoyagePage() {
                     className="relative w-screen h-full shrink-0"
                   >
                     <div
-                      className={`absolute left-3 right-3 bottom-[10.5svh] sm:bottom-auto sm:top-[11svh] ${
+                      className={`absolute left-3 right-3 bottom-[10.5svh] sm:bottom-auto ${
                         idx === 5
-                          ? 'sm:left-8 sm:right-8 lg:left-[30vw] lg:right-10'
-                          : 'sm:left-auto sm:right-8 lg:right-12 sm:w-[min(37rem,54vw)]'
+                          ? 'sm:top-[9svh] sm:left-8 sm:right-8 lg:left-[30vw] lg:right-10'
+                          : 'sm:top-[11svh] sm:left-auto sm:right-8 lg:right-12 sm:w-[min(37rem,54vw)]'
                       }`}
                     >
                       {renderChapterContent(ch, idx, status)}

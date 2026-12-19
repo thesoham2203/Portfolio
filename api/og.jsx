@@ -244,7 +244,7 @@ export default async function handler(request) {
                 >
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span style={{ fontSize: '20px', fontWeight: 600, color: pal.muted }}>
-                      REWARD
+                      HARBOUR REGISTRY
                     </span>
                     <span style={{ fontSize: '16px', color: pal.muted }}>
                       Nashik Harbour · The Long Take

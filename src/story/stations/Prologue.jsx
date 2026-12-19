@@ -10,7 +10,8 @@ export default function Prologue({
   autoSailing = false,
   onStopAutoSail,
   receivedPoster = null,
-  reducedMotion = false
+  reducedMotion = false,
+  onOpenPosterGenerator
 }) {
   const { owner, thesis } = story
   const posterTraits = receivedPoster
@@ -22,16 +23,28 @@ export default function Prologue({
       status={status}
       title={owner.name}
       period="Before sunrise"
+      headingAs="h1"
       className="max-w-xl"
     >
       {receivedPoster && posterTraits && (
-        <div className="rounded-lg border border-[#FFC24B]/45 bg-[#12243A] p-3.5 space-y-1.5">
-          <p className="text-sm font-semibold text-[#FFC24B]">
-            {receivedPoster.name}, you&rsquo;ve been spotted.
-          </p>
-          <p className="text-xs sm:text-sm text-[#E8F1EF]/90">
-            {posterTraits.title} · No. {posterTraits.serial} · For: {receivedPoster.dream}
-          </p>
+        <div className="rounded-lg border border-[#FFC24B]/45 bg-[#12243A] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="space-y-1">
+            <p className="text-sm font-semibold text-[#FFC24B]">
+              {receivedPoster.name}, you&rsquo;ve been spotted.
+            </p>
+            <p className="text-xs sm:text-sm text-[#E8F1EF]/90">
+              {posterTraits.title} · No. {posterTraits.serial} · For: {receivedPoster.dream}
+            </p>
+          </div>
+          {onOpenPosterGenerator && (
+            <button
+              type="button"
+              onClick={onOpenPosterGenerator}
+              className="inline-flex items-center min-h-[44px] px-3 py-1.5 rounded-md border border-[#FFC24B]/60 bg-[#0C1A2B] text-xs font-semibold text-[#FFC24B] hover:bg-[#FFC24B] hover:text-[#0C1A2B] transition-colors shrink-0"
+            >
+              Create yours
+            </button>
+          )}
         </div>
       )}
 

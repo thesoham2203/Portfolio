@@ -10,6 +10,8 @@ export default function FocusModal({ open, onClose, title, children }) {
   useEffect(() => {
     if (!open) return undefined
     openerRef.current = document.activeElement
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const panel = panelRef.current
     const focusTimer = setTimeout(() => {
       const firstFocusable = panel?.querySelector(
@@ -47,6 +49,7 @@ export default function FocusModal({ open, onClose, title, children }) {
     return () => {
       clearTimeout(focusTimer)
       window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
       if (openerRef.current && typeof openerRef.current.focus === 'function') {
         openerRef.current.focus()
       }
@@ -66,7 +69,7 @@ export default function FocusModal({ open, onClose, title, children }) {
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-3xl max-h-[88svh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#0C1A2B] border border-[#E8F1EF]/25 text-[#E8F1EF] shadow-2xl"
+        className="w-full sm:max-w-3xl max-h-[88svh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl bg-[#0C1A2B] border border-[#E8F1EF]/25 text-[#E8F1EF] shadow-2xl"
       >
         {children}
       </div>
