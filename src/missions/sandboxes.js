@@ -241,10 +241,82 @@ export function buildPolicyVaultPayload(scopes) {
   })
   return {
     consent_id: 'c_49957_aa',
+    policy_engine: 'OPA',
     compliance: ['RBI-AA', 'DPDP-2023'],
-    cipher: 'PBKDF2-Fernet-AES256 + FF3-1',
+    cipher: 'PBKDF2-Fernet + FF3-1 + AES-256-GCM',
     ttl_seconds: 900,
     stored_plaintext_bytes: 0,
     fields: approved
   }
 }
+
+export const MARKETLENS_CLI_GATES = [
+  {
+    code: 0,
+    status: 'PASS',
+    label: 'Clean Atomic Commit',
+    command: 'pwsh ./run_daily.ps1 --date 2026-12-18',
+    detail: 'Schema valid, zero archive revisions detected, trading calendar continuous. Atomic Zstd Parquet swap succeeded (0 diffs across 2,289 replay rows).',
+    tone: 'verified'
+  },
+  {
+    code: 1,
+    status: 'SCHEMA_ERR',
+    label: 'Schema Drift Gate',
+    command: 'pwsh ./run_daily.ps1 --simulate schema-drift',
+    detail: 'Unexpected column dtype or missing strike price field caught by YAML cleaning rules. Existing Parquet partition left untouched.',
+    tone: 'crimson'
+  },
+  {
+    code: 2,
+    status: 'REVISION',
+    label: 'Historical Revision Gate',
+    command: 'pwsh ./run_daily.ps1 --simulate revision',
+    detail: 'Vendor CSV checksum differs from locked historical archive row. Run halted before silent backfill distortion can corrupt walk-forward tests.',
+    tone: 'amber'
+  },
+  {
+    code: 3,
+    status: 'CAL_GAP',
+    label: 'Calendar Gap Gate',
+    command: 'pwsh ./run_daily.ps1 --simulate missing-day',
+    detail: 'Non-holiday session missing between prior close and current archive. Forecast log append blocked until gap is resolved.',
+    tone: 'amber'
+  }
+]
+
+export const MARKETLENS_BENCHMARKS = [
+  {
+    id: 'realized-var',
+    label: 'Realized Var vs NSE Monthly Vol',
+    correlation: 'r = 0.9967',
+    window: 'Walk-forward OOS (2016–2026)',
+    note: 'Verified correlation reported in MarketLens Vol benchmark suite (32/32 pytest passing, h-day embargo).',
+    metrics: [
+      { name: 'NSE F&O Monthly Archives', value: '324 CSVs (2000–2026)' },
+      { name: 'Index & India VIX Files', value: '61 CSVs' },
+      { name: 'Benchmark Store Rows', value: '10,912 rows (Zstd Parquet)' },
+      { name: 'Bit-for-Bit Replay Gate', value: '0 diffs / 2,289 rows' }
+    ]
+  },
+  {
+    id: 'expiry-iv',
+    label: 'Monthly-Expiry IV vs India VIX',
+    correlation: 'r = 0.9829',
+    window: '2021–2024 comparison',
+    note: 'brentq Black-Scholes straddle implied volatility from monthly-expiry contracts tracked India VIX at r = 0.9829 vs 0.9137 baseline.',
+    metrics: [
+      { name: 'Monthly-Expiry IV vs VIX', value: 'r = 0.9829' },
+      { name: 'Baseline Comparison', value: 'r = 0.9137' },
+      { name: 'Models Evaluated', value: 'HAR · GARCH · LightGBM · Chronos-2' },
+      { name: 'Loss & Significance', value: 'QLIKE · Diebold-Mariano' }
+    ]
+  }
+]
+
+export const MARKETLENS_MODELS = [
+  { id: 'HAR', role: 'Heterogeneous Autoregressive realized volatility baseline', cadence: 'Daily / Weekly / Monthly', check: 'Walk-forward + h-day embargo' },
+  { id: 'GARCH', role: 'Parametric conditional variance benchmark', cadence: 'Rolling fit', check: 'QLIKE loss + DM test' },
+  { id: 'LightGBM', role: 'Gradient-boosted tabular volatility challenger', cadence: 'Multi-horizon', check: 'Zero lookahead replay gate' },
+  { id: 'Chronos-2', role: 'Foundation time-series forecasting comparison', cadence: 'Zero-shot OOS', check: 'Appended to forecast log' }
+]
