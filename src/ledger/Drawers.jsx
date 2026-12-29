@@ -19,7 +19,7 @@ export function CvsDrawer({ isOpen, onClose, owner }) {
       <div className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-rule bg-surface shadow-2xl animate-drawer-slide">
         <div className="flex items-center justify-between border-b border-rule px-5 py-4">
           <div>
-            <h2 id="cvs-drawer-title" className="text-base font-extrabold text-ink">
+            <h2 id="cvs-drawer-title" className="font-display text-xl font-normal text-ink">
               CV downloads
             </h2>
             <p className="text-xs text-muted">Updated master + 5 role-specific PDFs</p>
@@ -138,7 +138,7 @@ export function AskDrawer({ isOpen, onClose, starterQuestions }) {
       <div className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-rule bg-surface shadow-2xl animate-drawer-slide">
         <div className="flex items-center justify-between border-b border-rule px-5 py-4">
           <div>
-            <h2 id="ask-drawer-title" className="text-base font-extrabold text-ink">
+            <h2 id="ask-drawer-title" className="font-display text-xl font-normal text-ink">
               Portfolio Assistant
             </h2>
             <p className="text-xs text-muted">Grounded in verified dataset · no server logs</p>

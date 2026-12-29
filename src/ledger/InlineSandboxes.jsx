@@ -95,22 +95,24 @@ function MarketLensMini() {
     <div className="space-y-3">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <div className="rounded border border-rule bg-ground p-2.5">
-          <p className="text-[11px] text-muted">v_cc vs NSE monthly vol</p>
-          <p className="font-mono text-base font-semibold text-ink">r = 0.9967</p>
+          <p className="text-[11px] leading-snug text-muted">v_cc vs NSE monthly</p>
+          <p className="mt-1 whitespace-nowrap font-mono text-[14.5px] font-medium tabular-nums text-ink">r = 0.9967</p>
         </div>
         <div className="rounded border border-rule bg-ground p-2.5">
-          <p className="text-[11px] text-muted">Monthly IV vs India VIX</p>
-          <p className="font-mono text-base font-semibold text-diffgood">r = 0.9829</p>
+          <p className="text-[11px] leading-snug text-muted">Monthly IV vs VIX</p>
+          <p className="mt-1 whitespace-nowrap font-mono text-[14.5px] font-medium tabular-nums text-diffgood">r = 0.9829</p>
           <p className="font-mono text-[10px] text-muted">vs 0.9137 mixed</p>
         </div>
         <div className="rounded border border-rule bg-ground p-2.5">
-          <p className="text-[11px] text-muted">Verification suites</p>
-          <p className="font-mono text-base font-semibold text-ink">32 / 32 pass</p>
+          <p className="text-[11px] leading-snug text-muted">Verification suites</p>
+          <p className="mt-1 whitespace-nowrap font-mono text-[14.5px] font-medium tabular-nums text-ink">32 / 32 pass</p>
         </div>
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs text-muted">Inspect daily runner exit code (`run_daily.ps1`):</p>
+        <p className="text-xs text-muted">
+          Inspect daily runner exit code (<code className="rounded bg-ground px-1 py-0.5 font-mono text-[11px] text-ink">run_daily.ps1</code>):
+        </p>
         <div className="grid grid-cols-4 gap-1.5">
           {MARKETLENS_CLI_GATES.map((g) => (
             <button

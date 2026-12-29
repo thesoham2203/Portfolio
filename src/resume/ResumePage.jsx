@@ -11,7 +11,7 @@ export default function ResumePage() {
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-12">
         <nav aria-label="Resume navigation" className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4 no-print">
           <a href="/" className="text-sm font-semibold text-accent hover:underline">
-            Back to evidence index
+            Back to evidence rack
           </a>
           <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
             <a href={owner.cvUrl} download className="rounded border border-accent bg-accent px-3.5 py-1.5 text-accent-ink hover:opacity-90">
@@ -35,7 +35,7 @@ export default function ResumePage() {
 
         <main className="rounded-xl border border-line bg-bench p-6 sm:p-10 space-y-8">
           <header className="border-b border-line pb-6">
-            <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+            <h1 className="font-display text-3xl font-normal tracking-[-0.015em] text-ink sm:text-4xl">
               {owner.fullName}
             </h1>
             <p className="mt-1 text-base font-semibold text-cobalt">{owner.role}</p>
@@ -49,7 +49,7 @@ export default function ResumePage() {
 
           {/* 5 Specialized CVs */}
           <section className="no-print">
-            <h2 className="text-lg font-extrabold text-ink">Specialized CV downloads</h2>
+            <h2 className="font-display text-lg font-normal text-ink">Specialized CV downloads</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {owner.cvTracks.map((track) => (
                 <a

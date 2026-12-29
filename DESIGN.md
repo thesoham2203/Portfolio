@@ -1,30 +1,32 @@
-# Design System — Evidence Index
+# Design System — The Evidence Rack
 
-> **Concept:** Two-pane interactive technical monograph built around Soham Penshanwar's verified GitHub inventory, `thesoham2203/fno`, and 5 specialized CVs — replacing scroll-heavy landing pages, SaaS card grids, and generic OS/cockpit clichés.
+> **Concept:** Full-viewport CSS 3D archival rack of 16 custom-bound engineering case folios that turn smoothly as you glide past them and unfold directly into two-page technical spreads housing verified provenance, architecture steppers, a draggable Naive-vs-Enforced diff curtain, and 4 browser-local sandboxes.
 
 ## 1. Adaptive Light & Dark Theme
 
-Follows `prefers-color-scheme` automatically with a manual override button in the top bar (saved strictly in local browser storage, zero cookies/tracking).
+Respects `prefers-color-scheme` before first paint (`src/main.jsx` + CSS custom properties) with a manual toggle stored strictly in `localStorage('sp-theme')` — zero cookies or tracking.
 
-| Token | Light (Archival Paper) | Dark (Matte Obsidian) | Role |
+| Token | Light *(Warm Archival Paper)* | Dark *(Smoked Graphite Archive)* | Role |
 |---|---|---|---|
-| `--bg-ground` | `#F6F7F5` | `#0E1113` | Left index rail & page canvas |
-| `--bg-surface` | `#FFFFFF` | `#151A1E` | Right specimen sheet & top bar |
-| `--bg-subtle` | `#EDF0EE` | `#1B2126` | Inset panels & toggle tracks |
-| `--ink-primary` | `#121417` | `#ECF0F1` | High-contrast body & display ink |
-| `--ink-muted` | `#4D555E` | `#9BA6AF` | Index metadata & timestamps |
-| `--rule` | `#D9DFDC` | `#272E35` | Structural hairlines |
-| `--accent` | `#0F5C5C` | `#52C7B8` | Active marker, links & primary actions |
-| `--warn` | `#8F4F06` | `#E8AD4D` | Scope caveats & private-repo badges |
-| `--diff-bad` | `#992226` | `#F28B82` | Naive approach diff lines |
-| `--diff-good` | `#0D6154` | `#52C7B8` | Enforced approach & passing checks |
+| `--bg-ground` | `#ECEAE4` | `#111315` | Rack stage canvas (+ subtle inline SVG grain) |
+| `--bg-sheet` | `#F7F5F0` | `#181B1F` | Folio cover faces & open two-page spread |
+| `--bg-subtle` | `#E3E0D8` | `#20242A` | Inset panels & toggle tracks |
+| `--ink-primary` | `#151618` | `#EDECE8` | Primary text (`15.05:1` / `15.75:1`) |
+| `--ink-muted` | `#575550` | `#9D9B93` | Metadata & labels (`6.19:1` / `6.69:1`) |
+| `--accent` | `#0E5A58` | `#55C4B6` | Primary actions & active indicators (`6.66:1` / `8.83:1`) |
+| `--seal` | `#8F4608` | `#E6A94D` | Private, collaborator & caveat seals (`6.32:1` / `8.35:1`) |
+| `--diff-bad` | `#9E2A2B` | `#EC837B` | Naive diff side (`6.84:1` / `6.66:1`) |
+| `--diff-good` | `#0E5A58` | `#55C4B6` | Enforced diff side |
 
-## 2. Responsive Layout & Interactions
+## 2. Typography (100% Self-Hosted, Strict CSP)
 
-- **Laptop (`>= 1024px`):** Fixed-height two-pane monograph (`380px–420px` scrollable index rail on left + fluid live specimen sheet on right). Keyboard shortcuts: `j`/`k` or `↑`/`↓` step entries, `/` focuses search.
-- **Mobile (`< 1024px`):** Clean index list drills into a full-screen specimen sheet with a sticky `← Index` return bar and bottom `Previous` / `Next` controls.
-- **Per-project evidence controls:**
-  - `What it does` / `Scope & honesty note` toggle (reflecting actual repo attribution and caveats)
-  - `Naive approach vs. what I enforced` diff toggle (`Diff` / `Naive` / `Enforced`)
-  - Inline browser-local sandboxes (`PolicyVault Nexus`, `MarketLens Vol`, `AI Incident Analyzer`, `RE-DACT`)
-  - Interactive pipeline stage stepper on flagship systems
+- **Display & Folio Covers:** `Gloock` (`400`, preloaded `/fonts/gloock-latin-400.woff2`)
+- **UI, Body & Specs:** `Hanken Grotesk Variable` (`400–600`, measure `<= 62ch`)
+- **Catalog Stamps, Diffs, Logs & Metrics:** `JetBrains Mono` (`400–500`, `tabular-nums`)
+
+## 3. Architecture & Accessibility
+
+- **Desktop (`>= 1024px`):** Single-`rAF` CSS 3D horizontal rack (spine `90°` → cover `14°`), drag/wheel/click/`←`/`→`/`j`/`k`/`Enter`/`/` controls, and optional hairline `OPEN` ring cursor (`@media (pointer:fine)`).
+- **Mobile (`< 1024px`):** Touch-swipeable horizontal scroll-snap cover deck opening into a vertical-scrolling folio spread with sticky `← Rack` and bottom `Prev`/`Next` controls.
+- **Reduced motion:** `prefers-reduced-motion: reduce` disables 3D tilt, rack momentum, unfold animation, paper grain, and custom cursor.
+- **Fast recruiter routes:** `Career` sheet, `CVs (6)` sheet (Master Verified PDF + 5 role-tailored PDFs), `Ask` (`/api/log`), and prerendered zero-JS `/resume`.
